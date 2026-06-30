@@ -1,0 +1,1743 @@
+<!DOCTYPE html>
+<html lang=\"en\">
+<head>
+<meta charset=\"UTF-8\" />
+<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />
+<title>Patola Maison — Website Blueprint</title>
+<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\" />
+<link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin />
+<link href=\"https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap\" rel=\"stylesheet\" />
+<style>
+  :root{
+    --cream:#FBF7F1;
+    --cream-2:#F4ECE0;
+    --white:#FFFFFF;
+    --pink:#F5DCDC;
+    --pink-2:#EAC7C7;
+    --brown:#6B4A2B;
+    --brown-2:#8B6A48;
+    --gold:#C9A86A;
+    --gold-soft:#E6D4A8;
+    --grey:#E5E1DC;
+    --grey-2:#D4CFC7;
+    --grey-3:#BFB8AE;
+    --ink:#2B221B;
+    --muted:#8A7E70;
+    --line:#D9D2C6;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--cream);color:var(--ink);font-family:'Inter',sans-serif;font-size:13px;line-height:1.5}
+  h1,h2,h3,h4,h5{font-family:'Cormorant Garamond',serif;font-weight:500;color:var(--brown)}
+
+  /* ===== Top Toolbar ===== */
+  .toolbar{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line);padding:10px 28px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+  .toolbar .brand{display:flex;align-items:center;gap:12px}
+  .toolbar .brand .mark{width:34px;height:34px;border-radius:50%;background:var(--brown);color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:18px}
+  .toolbar .brand h1{font-size:20px;letter-spacing:1px}
+  .toolbar .meta{font-size:11px;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase}
+  .tabs{display:flex;flex-wrap:wrap;gap:6px}
+  .tabs a{font-size:11px;letter-spacing:1px;text-transform:uppercase;padding:6px 12px;border:1px solid var(--line);border-radius:999px;color:var(--brown);text-decoration:none;background:var(--cream)}
+  .tabs a:hover{background:var(--gold-soft)}
+
+  /* ===== Page wrapper ===== */
+  .wrap{max-width:1320px;margin:0 auto;padding:40px 28px 80px}
+  .cover{padding:80px 28px 50px;text-align:center;background:linear-gradient(180deg,var(--cream) 0%, var(--pink) 100%);border-bottom:1px solid var(--line)}
+  .cover .eyebrow{font-size:11px;letter-spacing:6px;text-transform:uppercase;color:var(--brown-2);margin-bottom:18px}
+  .cover h1{font-size:72px;line-height:1;letter-spacing:1px;color:var(--brown)}
+  .cover h1 em{font-style:italic;color:var(--gold)}
+  .cover p{margin-top:18px;max-width:680px;margin-left:auto;margin-right:auto;color:var(--muted)}
+  .cover .meta-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;max-width:880px;margin:42px auto 0}
+  .cover .meta-grid div{background:#fff;border:1px solid var(--line);padding:16px;text-align:left}
+  .cover .meta-grid span{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+  .cover .meta-grid strong{display:block;margin-top:6px;font-family:'Cormorant Garamond',serif;font-size:18px;color:var(--brown);font-weight:600}
+
+  /* ===== Section heading ===== */
+  .section-head{display:flex;align-items:flex-end;justify-content:space-between;margin:60px 0 20px;border-bottom:1px solid var(--line);padding-bottom:12px}
+  .section-head .l span{display:block;font-size:10px;letter-spacing:4px;color:var(--gold);text-transform:uppercase;margin-bottom:6px}
+  .section-head .l h2{font-size:34px}
+  .section-head .r{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+
+  /* ===== Page Blueprint card ===== */
+  .page{background:#fff;border:1px solid var(--line);margin-bottom:34px;box-shadow:0 1px 0 rgba(0,0,0,.02)}
+  .page > .page-bar{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;background:var(--cream-2);border-bottom:1px solid var(--line)}
+  .page > .page-bar .dots{display:flex;gap:6px}
+  .page > .page-bar .dots i{width:10px;height:10px;border-radius:50%;background:var(--grey-2);display:inline-block}
+  .page > .page-bar .dots i:nth-child(1){background:#E8B7B7}
+  .page > .page-bar .dots i:nth-child(2){background:var(--gold-soft)}
+  .page > .page-bar .dots i:nth-child(3){background:#C7D9B7}
+  .page > .page-bar .title{font-family:'Cormorant Garamond',serif;font-size:18px;color:var(--brown);letter-spacing:.5px}
+  .page > .page-bar .url{font-size:11px;color:var(--muted);background:#fff;padding:4px 10px;border:1px solid var(--line);border-radius:999px}
+  .page-body{padding:18px}
+
+  /* Reusable */
+  .navbar{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;padding:14px 16px;border:1px dashed var(--line);background:var(--cream)}
+  .navbar .logo{font-family:'Cormorant Garamond',serif;font-size:22px;letter-spacing:3px;color:var(--brown)}
+  .navbar .menu{display:flex;gap:18px;justify-content:center;flex-wrap:wrap}
+  .navbar .menu span{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--brown)}
+  .navbar .icons{display:flex;gap:8px}
+  .navbar .icons .ico{width:30px;height:30px;border:1px solid var(--line);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--muted);background:#fff}
+  .topstrip{background:var(--brown);color:#fff;font-size:11px;letter-spacing:3px;text-transform:uppercase;text-align:center;padding:8px}
+
+  .ph{background:repeating-linear-gradient(45deg,var(--grey) 0 10px,var(--grey-2) 10px 20px);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:10px;letter-spacing:2px;text-transform:uppercase}
+  .ph.soft{background:var(--cream-2)}
+  .ph.pink{background:var(--pink)}
+  .ph.gold{background:var(--gold-soft)}
+  .ph.dark{background:var(--brown);color:#fff}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 16px;border:1px solid var(--brown);font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--brown);background:#fff;border-radius:2px}
+  .btn.solid{background:var(--brown);color:#fff}
+  .btn.gold{background:var(--gold);color:#fff;border-color:var(--gold)}
+  .btn.ghost{border-color:var(--line);color:var(--muted)}
+  .btn.pill{border-radius:999px}
+
+  .label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:6px}
+  .field{border:1px solid var(--line);background:#fff;padding:10px 12px;font-size:12px;color:var(--muted);height:38px;display:flex;align-items:center}
+  .chip{display:inline-block;padding:4px 10px;border:1px solid var(--line);border-radius:999px;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--brown);background:#fff;margin:2px}
+  .chip.gold{background:var(--gold-soft);border-color:var(--gold)}
+  .chip.pink{background:var(--pink)}
+  .breadcrumb{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin:8px 0 16px}
+  .breadcrumb span{color:var(--brown)}
+
+  .grid{display:grid;gap:12px}
+  .g-2{grid-template-columns:repeat(2,1fr)}
+  .g-3{grid-template-columns:repeat(3,1fr)}
+  .g-4{grid-template-columns:repeat(4,1fr)}
+  .g-5{grid-template-columns:repeat(5,1fr)}
+  .g-6{grid-template-columns:repeat(6,1fr)}
+  .g-12{grid-template-columns:repeat(12,1fr)}
+
+  .product{border:1px solid var(--line);background:#fff;display:flex;flex-direction:column}
+  .product .img{height:200px}
+  .product .meta{padding:10px 12px}
+  .product .meta .name{font-family:'Cormorant Garamond',serif;font-size:15px;color:var(--brown)}
+  .product .meta .price{font-size:12px;color:var(--ink);margin-top:4px}
+  .product .meta .price s{color:var(--muted);margin-left:6px}
+  .product .meta .tag{display:inline-block;font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);margin-top:4px}
+  .product .actions{display:flex;border-top:1px solid var(--line);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)}
+  .product .actions div{flex:1;text-align:center;padding:8px;border-right:1px solid var(--line)}
+  .product .actions div:last-child{border-right:none}
+
+  .hero{display:grid;grid-template-columns:1.2fr 1fr;gap:0;border:1px dashed var(--line)}
+  .hero .left{padding:40px;background:var(--cream);display:flex;flex-direction:column;justify-content:center;gap:14px}
+  .hero .left .kicker{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--gold)}
+  .hero .left h1{font-size:46px;line-height:1.05}
+  .hero .left p{color:var(--muted);max-width:380px}
+  .hero .right{min-height:380px}
+
+  .sidebar{border:1px solid var(--line);background:#fff;padding:16px}
+  .sidebar h4{font-size:18px;margin-bottom:10px}
+  .sidebar .group{border-top:1px solid var(--line);padding:10px 0}
+  .sidebar .group:first-of-type{border-top:none}
+  .sidebar .group span.t{display:block;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+  .sidebar .group .opt{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink);padding:3px 0}
+  .sidebar .group .opt .box{width:12px;height:12px;border:1px solid var(--line);background:#fff}
+
+  table.wf{width:100%;border-collapse:collapse;background:#fff}
+  table.wf th,table.wf td{border:1px solid var(--line);padding:10px;font-size:11px;text-align:left;color:var(--ink)}
+  table.wf th{background:var(--cream-2);font-weight:500;letter-spacing:1.5px;text-transform:uppercase;font-size:10px;color:var(--brown)}
+  table.wf td.num{text-align:right;font-variant-numeric:tabular-nums}
+
+  .footer-bp{background:var(--brown);color:#fff;padding:24px;display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr 1fr;gap:24px;margin-top:8px}
+  .footer-bp h5{color:var(--gold-soft);font-size:14px;margin-bottom:12px;letter-spacing:2px}
+  .footer-bp span{display:block;font-size:11px;color:#E9DDC8;padding:3px 0;letter-spacing:1px}
+  .footer-bp .nl{display:flex;gap:6px;margin-top:8px}
+  .footer-bp .nl .field{flex:1;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);color:#EADFCB}
+  .footer-bp .nl .btn{background:var(--gold);border-color:var(--gold);color:#fff}
+
+  /* Admin */
+  .admin{display:grid;grid-template-columns:220px 1fr;border:1px dashed var(--line);background:#fff;min-height:520px}
+  .admin .aside{background:var(--brown);color:#fff;padding:18px}
+  .admin .aside .brand{font-family:'Cormorant Garamond',serif;font-size:20px;letter-spacing:3px;border-bottom:1px solid rgba(255,255,255,.15);padding-bottom:12px;margin-bottom:12px}
+  .admin .aside .grp{font-size:10px;letter-spacing:2px;color:var(--gold-soft);text-transform:uppercase;margin:14px 0 8px}
+  .admin .aside .it{font-size:12px;padding:7px 10px;border-radius:4px;color:#EADFCB;display:flex;align-items:center;justify-content:space-between}
+  .admin .aside .it.active{background:rgba(255,255,255,.08);color:#fff}
+  .admin .aside .it small{font-size:9px;background:var(--gold);padding:2px 6px;border-radius:999px;color:#fff}
+  .admin .main{padding:18px;background:var(--cream)}
+  .admin .topbar{display:flex;align-items:center;justify-content:space-between;background:#fff;border:1px solid var(--line);padding:10px 14px;margin-bottom:14px}
+  .admin .topbar .search{flex:1;max-width:320px;background:var(--cream);border:1px solid var(--line);padding:6px 10px;font-size:11px;color:var(--muted)}
+  .admin .topbar .right{display:flex;align-items:center;gap:10px;font-size:11px;color:var(--muted)}
+  .admin .topbar .avatar{width:28px;height:28px;border-radius:50%;background:var(--gold);color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif}
+  .kpi{background:#fff;border:1px solid var(--line);padding:14px}
+  .kpi .l{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+  .kpi .v{font-family:'Cormorant Garamond',serif;font-size:26px;color:var(--brown);margin-top:6px}
+  .kpi .d{font-size:10px;color:var(--gold);margin-top:4px;letter-spacing:1.5px}
+  .panel{background:#fff;border:1px solid var(--line);padding:14px}
+  .panel h4{font-size:16px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+  .panel h4 small{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);font-family:'Inter',sans-serif}
+
+  /* Charts */
+  .chart-line{height:160px;background:linear-gradient(180deg, var(--cream) 0, #fff 100%);border:1px dashed var(--line);position:relative;overflow:hidden}
+  .chart-line svg{width:100%;height:100%}
+  .chart-bar{height:160px;display:flex;align-items:flex-end;gap:8px;padding:8px;border:1px dashed var(--line);background:#fff}
+  .chart-bar div{flex:1;background:var(--gold-soft);border-top:2px solid var(--gold)}
+  .chart-donut{display:flex;align-items:center;gap:16px}
+  .chart-donut .ring{width:120px;height:120px;border-radius:50%;background:conic-gradient(var(--gold) 0 40%, var(--pink-2) 40% 65%, var(--brown-2) 65% 85%, var(--grey-2) 85% 100%);position:relative}
+  .chart-donut .ring:after{content:\"\";position:absolute;inset:18px;background:#fff;border-radius:50%}
+  .chart-donut ul{list-style:none;font-size:11px;color:var(--muted)}
+  .chart-donut ul li{padding:3px 0;display:flex;align-items:center;gap:6px}
+  .chart-donut ul li i{width:10px;height:10px;display:inline-block;border-radius:2px}
+
+  /* Mobile/tablet frames */
+  .device{margin:0 auto;border:10px solid var(--brown);border-radius:32px;background:#fff;overflow:hidden}
+  .device.phone{width:280px;height:560px}
+  .device.tab{width:520px;height:720px;border-radius:24px}
+
+  /* Modal */
+  .modal{border:1px solid var(--line);background:#fff;padding:18px;max-width:520px;margin:0 auto}
+  .modal h4{margin-bottom:8px}
+
+  /* Pagination */
+  .pager{display:flex;gap:6px;justify-content:center;margin-top:14px}
+  .pager span{width:28px;height:28px;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);font-size:11px;color:var(--brown);background:#fff}
+  .pager span.active{background:var(--brown);color:#fff;border-color:var(--brown)}
+
+  .legend{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);text-align:center;padding:14px;border-top:1px solid var(--line);margin-top:60px}
+  hr.dash{border:none;border-top:1px dashed var(--line);margin:14px 0}
+  .ribbon{position:absolute;top:8px;left:8px;background:var(--brown);color:#fff;font-size:9px;letter-spacing:2px;text-transform:uppercase;padding:3px 8px}
+
+  /* Tech strip */
+  .tech{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:18px}
+  .tech span{padding:8px 16px;border:1px solid var(--gold);background:#fff;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--brown);border-radius:2px}
+
+  @media(max-width:900px){
+    .g-4,.g-5,.g-6{grid-template-columns:repeat(2,1fr)}
+    .g-3{grid-template-columns:repeat(2,1fr)}
+    .g-12{grid-template-columns:repeat(6,1fr)}
+    .hero{grid-template-columns:1fr}
+    .footer-bp{grid-template-columns:repeat(2,1fr)}
+    .admin{grid-template-columns:1fr}
+    .cover h1{font-size:42px}
+    .cover .meta-grid{grid-template-columns:repeat(2,1fr)}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============== TOOLBAR ============== -->
+<div class=\"toolbar\">
+  <div class=\"brand\">
+    <div class=\"mark\">P</div>
+    <div>
+      <h1>PATOLA · MAISON</h1>
+      <div class=\"meta\">Website Blueprint · v1.0 · Client Review</div>
+    </div>
+  </div>
+  <div class=\"tabs\">
+    <a href=\"#customer\">Customer Site</a>
+    <a href=\"#account\">Account</a>
+    <a href=\"#content\">Content</a>
+    <a href=\"#legal\">Legal</a>
+    <a href=\"#admin\">Admin Panel</a>
+    <a href=\"#extras\">Extras</a>
+    <a href=\"#tech\">Tech</a>
+  </div>
+</div>
+
+<!-- ============== COVER ============== -->
+<section class=\"cover\">
+  <div class=\"eyebrow\">Luxury Patola Saree E-Commerce</div>
+  <h1>The Blueprint of a <em>Heritage</em><br/>Reimagined for the Web</h1>
+  <p>A complete low-fidelity prototype outlining every screen across the customer storefront, customer account, content surfaces and the administrative control panel. Presented for client approval prior to development.</p>
+  <div class=\"meta-grid\">
+    <div><span>Client</span><strong>Patola Maison Pvt. Ltd.</strong></div>
+    <div><span>Prepared By</span><strong>Studio Atelier · Senior UX</strong></div>
+    <div><span>Document</span><strong>Wireframe Blueprint v1.0</strong></div>
+    <div><span>Pages Mapped</span><strong>62 Unique Screens</strong></div>
+  </div>
+  <div class=\"tech\">
+    <span>Django</span><span>MySQL</span><span>Razorpay</span><span>Bootstrap</span><span>HTML</span><span>CSS</span><span>JavaScript</span>
+  </div>
+</section>
+
+<div class=\"wrap\">
+
+<!-- ============================================== -->
+<!-- ============ CUSTOMER WEBSITE ================ -->
+<!-- ============================================== -->
+<a id=\"customer\"></a>
+<div class=\"section-head\">
+  <div class=\"l\"><span>Section One</span><h2>Customer Storefront</h2></div>
+  <div class=\"r\">Public-facing pages</div>
+</div>
+
+<!-- HOME -->
+<div class=\"page\">
+  <div class=\"page-bar\"><div class=\"dots\"><i></i><i></i><i></i></div><div class=\"title\">01 · Home Page</div><div class=\"url\">patolamaison.com/</div></div>
+  <div class=\"page-body\">
+    <div class=\"topstrip\">Free shipping above ₹15,000 · Authenticated by Master Weavers · Worldwide Delivery</div>
+    <div class=\"navbar\">
+      <div class=\"logo\">PATOLA</div>
+      <div class=\"menu\"><span>Shop</span><span>Collections</span><span>Lookbook</span><span>Heritage</span><span>Journal</span><span>Contact</span></div>
+      <div class=\"icons\"><div class=\"ico\">Q</div><div class=\"ico\">♡</div><div class=\"ico\">👤</div><div class=\"ico\">🛍</div></div>
+    </div>
+
+    <div class=\"hero\" style=\"margin-top:12px\">
+      <div class=\"left\">
+        <div class=\"kicker\">Festive Edit · MMXXVI</div>
+        <h1>The Double-Ikat<br/>Reborn in Silk</h1>
+        <p>Each weave is a six-month meditation between two looms — a heritage we now bring to your doorstep.</p>
+        <div style=\"display:flex;gap:10px;margin-top:10px\"><span class=\"btn solid\">Shop the Edit</span><span class=\"btn\">Watch the Film</span></div>
+      </div>
+      <div class=\"right ph\">HERO IMAGERY · MODEL IN PATOLA</div>
+    </div>
+
+    <div style=\"margin-top:18px\" class=\"grid g-4\">
+      <div class=\"ph soft\" style=\"height:160px\">CATEGORY · BRIDAL</div>
+      <div class=\"ph pink\" style=\"height:160px\">CATEGORY · FESTIVE</div>
+      <div class=\"ph gold\" style=\"height:160px\">CATEGORY · CONTEMPORARY</div>
+      <div class=\"ph soft\" style=\"height:160px\">CATEGORY · ARCHIVE</div>
+    </div>
+
+    <div style=\"margin-top:24px;text-align:center\">
+      <div class=\"label\">Featured Section</div>
+      <h2 style=\"font-size:28px\">Best Sellers</h2>
+    </div>
+    <div class=\"grid g-4\" style=\"margin-top:14px\">
+      <div class=\"product\"><div class=\"img ph\"><span class=\"ribbon\">NEW</span>PRODUCT IMAGE</div><div class=\"meta\"><div class=\"name\">Rajwadi Patan Patola</div><div class=\"price\">₹2,45,000 <s>₹2,80,000</s></div><div class=\"tag\">Pure Silk · 6.5m</div></div><div class=\"actions\"><div>♡ Wishlist</div><div>👁 View</div><div>🛍 Add</div></div></div>
+      <div class=\"product\"><div class=\"img ph\">PRODUCT IMAGE</div><div class=\"meta\"><div class=\"name\">Padma Lotus Weave</div><div class=\"price\">₹1,80,000</div><div class=\"tag\">Double Ikat</div></div><div class=\"actions\"><div>♡</div><div>👁</div><div>🛍</div></div></div>
+      <div class=\"product\"><div class=\"img ph\">PRODUCT IMAGE</div><div class=\"meta\"><div class=\"name\">Surya Brocade</div><div class=\"price\">₹3,20,000</div><div class=\"tag\">Bridal Heirloom</div></div><div class=\"actions\"><div>♡</div><div>👁</div><div>🛍</div></div></div>
+      <div class=\"product\"><div class=\"img ph\">PRODUCT IMAGE</div><div class=\"meta\"><div class=\"name\">Meher Festive</div><div class=\"price\">₹95,000</div><div class=\"tag\">Contemporary</div></div><div class=\"actions\"><div>♡</div><div>👁</div><div>🛍</div></div></div>
+    </div>
+
+    <div class=\"grid g-2\" style=\"margin-top:30px\">
+      <div class=\"ph pink\" style=\"height:260px\">EDITORIAL BANNER · BRIDAL FILM</div>
+      <div class=\"ph gold\" style=\"height:260px\">EDITORIAL BANNER · LOOKBOOK</div>
+    </div>
+
+    <div style=\"margin-top:30px;text-align:center\"><div class=\"label\">Story Strip</div><h2 style=\"font-size:28px\">Woven in Patan, since 1612</h2></div>
+    <div class=\"grid g-3\" style=\"margin-top:14px\">
+      <div class=\"ph\" style=\"height:180px\">CRAFT IMAGE 1</div>
+      <div class=\"ph\" style=\"height:180px\">CRAFT IMAGE 2</div>
+      <div class=\"ph\" style=\"height:180px\">CRAFT IMAGE 3</div>
+    </div>
+
+    <div class=\"grid g-4\" style=\"margin-top:30px\">
+      <div class=\"panel\"><h4>Certified Pure</h4><p style=\"color:var(--muted);font-size:11px\">Silk-Mark Authenticated</p></div>
+      <div class=\"panel\"><h4>Master Artisans</h4><p style=\"color:var(--muted);font-size:11px\">Generations of Salvi families</p></div>
+      <div class=\"panel\"><h4>Global Shipping</h4><p style=\"color:var(--muted);font-size:11px\">Insured Worldwide</p></div>
+      <div class=\"panel\"><h4>Lifetime Care</h4><p style=\"color:var(--muted);font-size:11px\">Restoration Promise</p></div>
+    </div>
+
+    <div style=\"margin-top:30px\"><div class=\"label\">Press & Testimonials</div></div>
+    <div class=\"grid g-3\" style=\"margin-top:8px\">
+      <div class=\"panel ph soft\" style=\"height:120px\">VOGUE · \"...\" </div>
+      <div class=\"panel ph soft\" style=\"height:120px\">HARPER'S BAZAAR · \"...\"</div>
+      <div class=\"panel ph soft\" style=\"height:120px\">ELLE · \"...\"</div>
+    </div>
+
+    <div class=\"grid g-6\" style=\"margin-top:30px;align-items:center\">
+      <div class=\"ph\" style=\"grid-column:span 2;height:80px\">INSTAGRAM</div>
+      <div class=\"ph\" style=\"height:80px\">FEED 1</div><div class=\"ph\" style=\"height:80px\">FEED 2</div><div class=\"ph\" style=\"height:80px\">FEED 3</div><div class=\"ph\" style=\"height:80px\">FEED 4</div>
+    </div>
+
+    <div class=\"footer-bp\">
+      <div>
+        <h5>PATOLA MAISON</h5>
+        <span>Heritage silks since 1612.</span>
+        <div class=\"nl\"><div class=\"field\">Email Address</div><div class=\"btn\">Subscribe</div></div>
+      </div>
+      <div><h5>Shop</h5><span>Bridal</span><span>Festive</span><span>Contemporary</span><span>Archive</span></div>
+      <div><h5>Account</h5><span>Login</span><span>Orders</span><span>Wishlist</span><span>Returns</span></div>
+      <div><h5>Maison</h5><span>About</span><span>Heritage</span><span>Journal</span><span>Press</span></div>
+      <div><h5>Support</h5><span>Contact</span><span>FAQ</span><span>Shipping</span><span>Privacy</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- SHOP -->
+<div class=\"page\">
+  <div class=\"page-bar\"><div class=\"dots\"><i></i><i></i><i></i></div><div class=\"title\">02 · Shop · All Products</div><div class=\"url\">/shop</div></div>
+  <div class=\"page-body\">
+    <div class=\"navbar\"><div class=\"logo\">PATOLA</div><div class=\"menu\"><span>Shop</span><span>Collections</span><span>Lookbook</span><span>Heritage</span></div><div class=\"icons\"><div class=\"ico\">Q</div><div class=\"ico\">♡</div><div class=\"ico\">🛍</div></div></div>
+    <div class=\"breadcrumb\">Home / <span>Shop</span></div>
+    <div class=\"ph pink\" style=\"height:120px;margin-bottom:14px\">PAGE BANNER · \"The Patola Edit\"</div>
+
+    <div style=\"display:flex;justify-content:space-between;align-items:center;margin-bottom:10px\">
+      <div><span class=\"chip\">12,420 Products</span><span class=\"chip gold\">Curated</span></div>
+      <div><span class=\"chip\">Sort: Featured ▾</span><span class=\"chip\">Grid ▦</span><span class=\"chip\">List ☰</span></div>
+    </div>
+
+    <div class=\"grid\" style=\"grid-template-columns:260px 1fr;gap:18px\">
+      <div class=\"sidebar\">
+        <h4>Refine</h4>
+        <div class=\"group\"><span class=\"t\">Category</span>
+          <div class=\"opt\"><div class=\"box\"></div>Bridal Patola (320)</div>
+          <div class=\"opt\"><div class=\"box\"></div>Festive (510)</div>
+          <div class=\"opt\"><div class=\"box\"></div>Contemporary (840)</div>
+          <div class=\"opt\"><div class=\"box\"></div>Archive (120)</div>
+        </div>
+        <div class=\"group\"><span class=\"t\">Price</span>
+          <div class=\"ph\" style=\"height:30px\">PRICE SLIDER</div>
+          <div style=\"display:flex;gap:6px;margin-top:6px\"><div class=\"field\">₹ Min</div><div class=\"field\">₹ Max</div></div>
+        </div>
+        <div class=\"group\"><span class=\"t\">Fabric</span>
+          <div class=\"opt\"><div class=\"box\"></div>Pure Silk</div>
+          <div class=\"opt\"><div class=\"box\"></div>Tussar</div>
+          <div class=\"opt\"><div class=\"box\"></div>Cotton-Silk</div>
+        </div>
+        <div class=\"group\"><span class=\"t\">Colour</span>
+          <div style=\"display:flex;flex-wrap:wrap;gap:6px\">
+            <span class=\"chip pink\">Rose</span><span class=\"chip gold\">Saffron</span><span class=\"chip\">Ivory</span><span class=\"chip\">Indigo</span><span class=\"chip\">Maroon</span>
+          </div>
+        </div>
+        <div class=\"group\"><span class=\"t\">Occasion</span>
+          <div class=\"opt\"><div class=\"box\"></div>Wedding</div>
+          <div class=\"opt\"><div class=\"box\"></div>Reception</div>
+          <div class=\"opt\"><div class=\"box\"></div>Festival</div>
+        </div>
+        <div class=\"group\"><span class=\"t\">Weaver Family</span>
+          <div class=\"opt\"><div class=\"box\"></div>Salvi Heritage</div>
+          <div class=\"opt\"><div class=\"box\"></div>Patan Atelier</div>
+        </div>
+        <span class=\"btn solid\" style=\"width:100%;margin-top:10px\">Apply Filters</span>
+      </div>
+
+      <div>
+        <div class=\"grid g-3\">
+          <div class=\"product\"><div class=\"img ph\">PRODUCT</div><div class=\"meta\"><div class=\"name\">Rajwadi Patola</div><div class=\"price\">₹2,45,000</div></div><div class=\"actions\"><div>♡</div><div>👁</div><div>🛍</div></div></div>
+          <div class=\"product\"><div class=\"img ph\">PRODUCT</div><div class=\"meta\"><div class=\"name\">Padma Weave</div><div class=\"price\">₹1,80,000</div></div><div class=\"actions\"><div>♡</div><div>👁</div><div>🛍</div></div></div>
+          <div class=\"product\"><div class=\"img ph\">PRODUCT</div><div class=\"meta\"><div class=\"name\">Surya Brocade</div><div class=\"price\">₹3,20,000</div></div><div class=\"actions\"><div>♡</div><div>👁</div><div>🛍</div></div></div>
+          <div class=\"product\"><div class=\"img ph\">PRODUCT</div><div class=\"meta\"><div class=\"name\">Meher Festive</div><div class=\"price\">₹95,000</div></div><div class=\"actions\"><div>♡</div><div>👁</div><div>🛍</div></div></div>
+          <div class=\"product\"><div class=\"img ph\">PRODUCT</div><div class=\"meta\"><div class=\"name\">Chand Tara</div><div class=\"price\">₹1,42,000</div></div><div class=\"actions\"><div>♡</div><div>👁</div><div>🛍</div></div></div>
+          <div class=\"product\"><div class=\"img ph\">PRODUCT</div><div class=\"meta\"><div class=\"name\">Saanjh Glow</div><div class=\"price\">₹2,10,000</div></div><div class=\"actions\"><div>♡</div><div>👁</div><div>🛍</div></div></div>
+          <div class=\"product\"><div class=\"img ph\">PRODUCT</div><div class=\"meta\"><div class=\"name\">Anant Vine</div><div class=\"price\">₹1,75,000</div></div><div class=\"actions\"><div>♡</div><div>👁</div><div>🛍</div></div></div>
+          <div class=\"product\"><div class=\"img ph\">PRODUCT</div><div class=\"meta\"><div class=\"name\">Mahi Pearl</div><div class=\"price\">₹2,90,000</div></div><div class=\"actions\"><div>♡</div><div>👁</div><div>🛍</div></div></div>
+          <div class=\"product\"><div class=\"img ph\">PRODUCT</div><div class=\"meta\"><div class=\"name\">Vasant Bloom</div><div class=\"price\">₹1,15,000</div></div><div class=\"actions\"><div>♡</div><div>👁</div><div>🛍</div></div></div>
+        </div>
+        <div class=\"pager\"><span>‹</span><span class=\"active\">1</span><span>2</span><span>3</span><span>4</span><span>…</span><span>14</span><span>›</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CATEGORY LISTING -->
+<div class=\"page\">
+  <div class=\"page-bar\"><div class=\"dots\"><i></i><i></i><i></i></div><div class=\"title\">03 · Category Listing</div><div class=\"url\">/categories</div></div>
+  <div class=\"page-body\">
+    <div class=\"breadcrumb\">Home / <span>Categories</span></div>
+    <h2 style=\"font-size:28px;margin-bottom:10px\">Explore by Category</h2>
+    <div class=\"grid g-3\">
+      <div class=\"ph pink\" style=\"height:240px\">BRIDAL · 320</div>
+      <div class=\"ph gold\" style=\"height:240px\">FESTIVE · 510</div>
+      <div class=\"ph soft\" style=\"height:240px\">CONTEMPORARY · 840</div>
+      <div class=\"ph soft\" style=\"height:240px\">ARCHIVE · 120</div>
+      <div class=\"ph pink\" style=\"height:240px\">HEIRLOOM · 80</div>
+      <div class=\"ph gold\" style=\"height:240px\">EVERYDAY LUXE · 290</div>
+    </div>
+  </div>
+</div>
+
+<!-- COLLECTION -->
+<div class=\"page\">
+  <div class=\"page-bar\"><div class=\"dots\"><i></i><i></i><i></i></div><div class=\"title\">04 · Collection Page</div><div class=\"url\">/collections/festive-2026</div></div>
+  <div class=\"page-body\">
+    <div class=\"ph dark\" style=\"height:280px;margin-bottom:14px\">COLLECTION HERO · \"FESTIVE MMXXVI\"</div>
+    <p style=\"text-align:center;color:var(--muted);max-width:680px;margin:0 auto 18px\">A 42-piece collection celebrating the chromatics of marigold, kumkum and dusk.</p>
+    <div class=\"grid g-4\">
+      <div class=\"product\"><div class=\"img ph\">LOOK 01</div><div class=\"meta\"><div class=\"name\">The Marigold</div><div class=\"price\">₹1,95,000</div></div></div>
+      <div class=\"product\"><div class=\"img ph\">LOOK 02</div><div class=\"meta\"><div class=\"name\">The Kumkum</div><div class=\"price\">₹2,15,000</div></div></div>
+      <div class=\"product\"><div class=\"img ph\">LOOK 03</div><div class=\"meta\"><div class=\"name\">The Dusk</div><div class=\"price\">₹1,80,000</div></div></div>
+      <div class=\"product\"><div class=\"img ph\">LOOK 04</div><div class=\"meta\"><div class=\"name\">The Sandalwood</div><div class=\"price\">₹2,40,000</div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- PRODUCT DETAILS -->
+<div class=\"page\">
+  <div class=\"page-bar\"><div class=\"dots\"><i></i><i></i><i></i></div><div class=\"title\">05 · Product Details</div><div class=\"url\">/product/rajwadi-patan-patola</div></div>
+  <div class=\"page-body\">
+    <div class=\"breadcrumb\">Home / Shop / Bridal / <span>Rajwadi Patan Patola</span></div>
+    <div class=\"grid\" style=\"grid-template-columns:80px 1fr 1fr;gap:14px\">
+      <div style=\"display:flex;flex-direction:column;gap:8px\">
+        <div class=\"ph\" style=\"height:80px\">T1</div><div class=\"ph\" style=\"height:80px\">T2</div><div class=\"ph\" style=\"height:80px\">T3</div><div class=\"ph\" style=\"height:80px\">T4</div><div class=\"ph\" style=\"height:80px\">T5</div>
+      </div>
+      <div class=\"ph\" style=\"height:480px\">MAIN PRODUCT IMAGERY · ZOOM · 360°</div>
+      <div>
+        <div class=\"label\">Salvi Heritage Collection</div>
+        <h2 style=\"font-size:30px\">Rajwadi Patan Patola</h2>
+        <div style=\"margin:8px 0\"><span class=\"chip gold\">★ 4.9 · 213 reviews</span><span class=\"chip\">SKU: PM-RJ-091</span></div>
+        <div style=\"font-size:24px;font-family:'Cormorant Garamond',serif;color:var(--brown);margin:10px 0\">₹2,45,000 <s style=\"color:var(--muted);font-size:14px\">₹2,80,000</s></div>
+        <p style=\"color:var(--muted);max-width:420px\">Woven across six months on twin looms, this double-ikat heirloom carries 84 traditional motifs of Patan.</p>
+        <hr class=\"dash\"/>
+        <div class=\"label\">Colour</div>
+        <div><span class=\"chip pink\">Rose Bloom</span><span class=\"chip gold\">Marigold</span><span class=\"chip\">Ivory</span><span class=\"chip\">Maroon</span></div>
+        <div class=\"label\" style=\"margin-top:12px\">Border Finish</div>
+        <div><span class=\"chip\">Zari</span><span class=\"chip\">Tassel</span><span class=\"chip\">Plain</span></div>
+        <div class=\"label\" style=\"margin-top:12px\">Blouse Piece</div>
+        <div><span class=\"chip\">Unstitched (Included)</span><span class=\"chip\">Custom Tailor</span></div>
+        <div style=\"display:flex;gap:10px;margin-top:18px\">
+          <span class=\"btn solid\" style=\"flex:1;padding:12px\">Add to Bag</span>
+          <span class=\"btn gold\" style=\"flex:1;padding:12px\">Buy Now</span>
+          <span class=\"btn\">♡</span>
+        </div>
+        <div class=\"panel\" style=\"margin-top:14px\"><h4>Delivery <small>Enter PIN</small></h4><div class=\"field\">110001 — Check Availability</div><span style=\"font-size:11px;color:var(--muted);margin-top:6px;display:block\">Dispatch in 3 days · Insured shipping</span></div>
+      </div>
+    </div>
+
+    <div class=\"grid g-4\" style=\"margin-top:26px\">
+      <div class=\"panel\"><h4>Description</h4><p style=\"color:var(--muted);font-size:11px\">Hand-woven · 6.5m · Pure mulberry silk · Natural dyes</p></div>
+      <div class=\"panel\"><h4>Specifications</h4><p style=\"color:var(--muted);font-size:11px\">Weight 780g · Border 4\" · Pallu 36\"</p></div>
+      <div class=\"panel\"><h4>Care</h4><p style=\"color:var(--muted);font-size:11px\">Dry-clean only · Store in muslin</p></div>
+      <div class=\"panel\"><h4>Authenticity</h4><p style=\"color:var(--muted);font-size:11px\">Silk-Mark · GI Tag · Hologram</p></div>
+    </div>
+
+    <h3 style=\"margin:26px 0 10px;font-size:22px\">You May Also Love</h3>
+    <div class=\"grid g-4\">
+      <div class=\"product\"><div class=\"img ph\">REC 1</div><div class=\"meta\"><div class=\"name\">Padma Weave</div><div class=\"price\">₹1,80,000</div></div></div>
+      <div class=\"product\"><div class=\"img ph\">REC 2</div><div class=\"meta\"><div class=\"name\">Chand Tara</div><div class=\"price\">₹1,42,000</div></div></div>
+      <div class=\"product\"><div class=\"img ph\">REC 3</div><div class=\"meta\"><div class=\"name\">Anant Vine</div><div class=\"price\">₹1,75,000</div></div></div>
+      <div class=\"product\"><div class=\"img ph\">REC 4</div><div class=\"meta\"><div class=\"name\">Vasant Bloom</div><div class=\"price\">₹1,15,000</div></div></div>
+    </div>
+
+    <h3 style=\"margin:26px 0 10px;font-size:22px\">Reviews · 213</h3>
+    <div class=\"grid g-3\">
+      <div class=\"panel\"><h4>★★★★★</h4><p style=\"color:var(--muted);font-size:11px\">\"Heirloom quality, exquisite weave.\" — Aanya M.</p></div>
+      <div class=\"panel\"><h4>★★★★★</h4><p style=\"color:var(--muted);font-size:11px\">\"Worth every rupee.\" — Ishita S.</p></div>
+      <div class=\"panel\"><h4>★★★★☆</h4><p style=\"color:var(--muted);font-size:11px\">\"Stunning craftsmanship.\" — Riya P.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- WISHLIST + COMPARE + CART -->
+<div class=\"page\">
+  <div class=\"page-bar\"><div class=\"dots\"><i></i><i></i><i></i></div><div class=\"title\">06 · Wishlist</div><div class=\"url\">/wishlist</div></div>
+  <div class=\"page-body\">
+    <div class=\"breadcrumb\">Home / <span>Wishlist</span></div>
+    <h2 style=\"font-size:28px;margin-bottom:10px\">My Wishlist · 8 Pieces</h2>
+    <div class=\"grid g-4\">
+      <div class=\"product\"><div class=\"img ph\">SAVED</div><div class=\"meta\"><div class=\"name\">Rajwadi Patola</div><div class=\"price\">₹2,45,000</div></div><div class=\"actions\"><div>Move to Bag</div><div>✕ Remove</div></div></div>
+      <div class=\"product\"><div class=\"img ph\">SAVED</div><div class=\"meta\"><div class=\"name\">Padma Weave</div><div class=\"price\">₹1,80,000</div></div><div class=\"actions\"><div>Move to Bag</div><div>✕</div></div></div>
+      <div class=\"product\"><div class=\"img ph\">SAVED</div><div class=\"meta\"><div class=\"name\">Surya Brocade</div><div class=\"price\">₹3,20,000</div></div><div class=\"actions\"><div>Move to Bag</div><div>✕</div></div></div>
+      <div class=\"product\"><div class=\"img ph\">SAVED</div><div class=\"meta\"><div class=\"name\">Meher Festive</div><div class=\"price\">₹95,000</div></div><div class=\"actions\"><div>Move to Bag</div><div>✕</div></div></div>
+    </div>
+  </div>
+</div>
+
+<div class=\"page\">
+  <div class=\"page-bar\"><div class=\"dots\"><i></i><i></i><i></i></div><div class=\"title\">07 · Compare Products</div><div class=\"url\">/compare</div></div>
+  <div class=\"page-body\">
+    <h2 style=\"font-size:28px;margin-bottom:10px\">Compare · 3 Products</h2>
+    <table class=\"wf\">
+      <tr><th></th><th>Rajwadi Patola</th><th>Padma Weave</th><th>Surya Brocade</th></tr>
+      <tr><td>Image</td><td class=\"ph\" style=\"height:120px\">IMG</td><td class=\"ph\" style=\"height:120px\">IMG</td><td class=\"ph\" style=\"height:120px\">IMG</td></tr>
+      <tr><td>Price</td><td>₹2,45,000</td><td>₹1,80,000</td><td>₹3,20,000</td></tr>
+      <tr><td>Fabric</td><td>Pure Silk</td><td>Pure Silk</td><td>Brocade Silk</td></tr>
+      <tr><td>Length</td><td>6.5m</td><td>6.0m</td><td>6.5m</td></tr>
+      <tr><td>Weight</td><td>780g</td><td>720g</td><td>820g</td></tr>
+      <tr><td>Border</td><td>Zari</td><td>Plain</td><td>Zari + Tassel</td></tr>
+      <tr><td>Origin</td><td>Patan</td><td>Patan</td><td>Patan</td></tr>
+      <tr><td>Rating</td><td>★ 4.9</td><td>★ 4.8</td><td>★ 4.9</td></tr>
+      <tr><td>Action</td><td><span class=\"btn solid\">Add</span></td><td><span class=\"btn solid\">Add</span></td><td><span class=\"btn solid\">Add</span></td></tr>
+    </table>
+  </div>
+</div>
+
+<div class=\"page\">
+  <div class=\"page-bar\"><div class=\"dots\"><i></i><i></i><i></i></div><div class=\"title\">08 · Shopping Cart</div><div class=\"url\">/cart</div></div>
+  <div class=\"page-body\">
+    <div class=\"grid\" style=\"grid-template-columns:2fr 1fr;gap:18px\">
+      <div>
+        <table class=\"wf\">
+          <tr><th>Product</th><th>Variant</th><th>Qty</th><th>Price</th><th></th></tr>
+          <tr><td><div style=\"display:flex;gap:10px;align-items:center\"><div class=\"ph\" style=\"width:60px;height:60px\">IMG</div>Rajwadi Patola</div></td><td>Rose · Zari</td><td>1</td><td class=\"num\">₹2,45,000</td><td>✕</td></tr>
+          <tr><td><div style=\"display:flex;gap:10px;align-items:center\"><div class=\"ph\" style=\"width:60px;height:60px\">IMG</div>Padma Weave</div></td><td>Ivory · Plain</td><td>1</td><td class=\"num\">₹1,80,000</td><td>✕</td></tr>
+          <tr><td><div style=\"display:flex;gap:10px;align-items:center\"><div class=\"ph\" style=\"width:60px;height:60px\">IMG</div>Meher Festive</div></td><td>Marigold · Tassel</td><td>2</td><td class=\"num\">₹1,90,000</td><td>✕</td></tr>
+        </table>
+        <div style=\"margin-top:10px;display:flex;gap:8px\">
+          <div class=\"field\" style=\"flex:1\">Apply Coupon Code</div>
+          <span class=\"btn\">Apply</span>
+        </div>
+      </div>
+      <div class=\"panel\">
+        <h4>Order Summary</h4>
+        <table class=\"wf\">
+          <tr><td>Subtotal</td><td class=\"num\">₹6,15,000</td></tr>
+          <tr><td>Shipping</td><td class=\"num\">FREE</td></tr>
+          <tr><td>GST (5%)</td><td class=\"num\">₹30,750</td></tr>
+          <tr><td>Discount</td><td class=\"num\">−₹25,000</td></tr>
+          <tr><th>Total</th><th class=\"num\">₹6,20,750</th></tr>
+        </table>
+        <span class=\"btn solid\" style=\"width:100%;margin-top:10px;padding:12px\">Proceed to Checkout</span>
+        <span class=\"btn ghost\" style=\"width:100%;margin-top:6px\">Continue Shopping</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CHECKOUT -->
+<div class=\"page\">
+  <div class=\"page-bar\"><div class=\"dots\"><i></i><i></i><i></i></div><div class=\"title\">09 · Checkout</div><div class=\"url\">/checkout</div></div>
+  <div class=\"page-body\">
+    <div style=\"display:flex;gap:14px;justify-content:center;margin-bottom:14px\"><span class=\"chip gold\">1 · Address</span><span class=\"chip\">2 · Shipping</span><span class=\"chip\">3 · Payment</span><span class=\"chip\">4 · Review</span></div>
+    <div class=\"grid\" style=\"grid-template-columns:2fr 1fr;gap:18px\">
+      <div class=\"panel\">
+        <h4>Shipping Address</h4>
+        <div class=\"grid g-2\">
+          <div><div class=\"label\">Full Name</div><div class=\"field\">Aanya Mehra</div></div>
+          <div><div class=\"label\">Mobile</div><div class=\"field\">+91 98xxxxxx21</div></div>
+          <div><div class=\"label\">Email</div><div class=\"field\">aanya@example.com</div></div>
+          <div><div class=\"label\">PIN Code</div><div class=\"field\">110001</div></div>
+          <div style=\"grid-column:span 2\"><div class=\"label\">Address Line</div><div class=\"field\">A-12, Sundar Nagar, New Delhi</div></div>
+          <div><div class=\"label\">City</div><div class=\"field\">New Delhi</div></div>
+          <div><div class=\"label\">State</div><div class=\"field\">Delhi</div></div>
+        </div>
+        <h4 style=\"margin-top:16px\">Payment Method</h4>
+        <div class=\"grid g-3\" style=\"margin-top:8px\">
+          <div class=\"panel ph soft\" style=\"height:60px\">RAZORPAY · UPI</div>
+          <div class=\"panel ph soft\" style=\"height:60px\">CARD · VISA/MASTER</div>
+          <div class=\"panel ph soft\" style=\"height:60px\">NET BANKING</div>
+          <div class=\"panel ph soft\" style=\"height:60px\">EMI · NO COST</div>
+          <div class=\"panel ph soft\" style=\"height:60px\">WALLETS</div>
+          <div class=\"panel ph soft\" style=\"height:60px\">COD (Limited)</div>
+        </div>
+      </div>
+      <div class=\"panel\">
+        <h4>Your Order</h4>
+        <div style=\"font-size:11px;color:var(--muted)\">3 items · 4 pieces</div>
+        <hr class=\"dash\"/>
+        <table class=\"wf\">
+          <tr><td>Subtotal</td><td class=\"num\">₹6,15,000</td></tr>
+          <tr><td>Shipping</td><td class=\"num\">FREE</td></tr>
+          <tr><td>Tax</td><td class=\"num\">₹30,750</td></tr>
+          <tr><td>Discount</td><td class=\"num\">−₹25,000</td></tr>
+          <tr><th>Payable</th><th class=\"num\">₹6,20,750</th></tr>
+        </table>
+        <span class=\"btn gold\" style=\"width:100%;padding:12px;margin-top:10px\">Place Order · Razorpay</span>
+        <div style=\"font-size:10px;color:var(--muted);margin-top:8px;letter-spacing:1px;text-align:center\">SECURED · 256-BIT SSL</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ORDER SUCCESS -->
+<div class=\"page\">
+  <div class=\"page-bar\"><div class=\"dots\"><i></i><i></i><i></i></div><div class=\"title\">10 · Order Success</div><div class=\"url\">/order/success</div></div>
+  <div class=\"page-body\" style=\"text-align:center;padding:40px\">
+    <div class=\"ph gold\" style=\"width:80px;height:80px;border-radius:50%;margin:0 auto\">✓</div>
+    <h2 style=\"font-size:36px;margin-top:14px\">Thank You</h2>
+    <p style=\"color:var(--muted);max-width:480px;margin:8px auto\">Your order #PM-2026-09182 has been placed. A confirmation has been sent to your email.</p>
+    <div class=\"grid g-3\" style=\"max-width:680px;margin:24px auto\">
+      <div class=\"panel\"><h4>Order ID</h4><span style=\"font-size:11px;color:var(--muted)\">PM-2026-09182</span></div>
+      <div class=\"panel\"><h4>Payment</h4><span style=\"font-size:11px;color:var(--muted)\">Razorpay · ₹6,20,750</span></div>
+      <div class=\"panel\"><h4>Delivery</h4><span style=\"font-size:11px;color:var(--muted)\">Estimated 4 Jan 2026</span></div>
+    </div>
+    <span class=\"btn solid\">Track My Order</span> <span class=\"btn\">Continue Shopping</span>
+  </div>
+</div>
+
+<!-- ========== ACCOUNT ========== -->
+<a id=\"account\"></a>
+<div class=\"section-head\"><div class=\"l\"><span>Section Two</span><h2>Account & Authentication</h2></div><div class=\"r\">Customer Portal</div></div>
+
+<div class=\"page\">
+  <div class=\"page-bar\"><div class=\"dots\"><i></i><i></i><i></i></div><div class=\"title\">11 · Customer Login</div><div class=\"url\">/login</div></div>
+  <div class=\"page-body\" style=\"display:grid;grid-template-columns:1fr 1fr;gap:0\">
+    <div class=\"ph pink\" style=\"min-height:420px\">EDITORIAL VISUAL</div>
+    <div style=\"padding:40px\">
+      <div class=\"label\">Welcome Back</div>
+      <h2 style=\"font-size:34px\">Sign In</h2>
+      <div style=\"margin-top:18px\">
+        <div class=\"label\">Email or Mobile</div><div class=\"field\">aanya@example.com</div>
+        <div class=\"label\" style=\"margin-top:10px\">Password</div><div class=\"field\">••••••••</div>
+        <div style=\"display:flex;justify-content:space-between;margin-top:8px;font-size:11px;color:var(--muted)\"><span>☐ Remember me</span><span>Forgot password?</span></div>
+        <span class=\"btn solid\" style=\"width:100%;padding:12px;margin-top:14px\">Sign In</span>
+        <div style=\"text-align:center;margin:14px 0;font-size:11px;color:var(--muted)\">— or continue with —</div>
+        <div style=\"display:flex;gap:8px\"><span class=\"btn\" style=\"flex:1\">Google</span><span class=\"btn\" style=\"flex:1\">Apple</span><span class=\"btn\" style=\"flex:1\">OTP</span></div>
+        <div style=\"text-align:center;margin-top:18px;font-size:11px\">New to Patola? <strong style=\"color:var(--brown)\">Create Account</strong></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class=\"page\">
+  <div class=\"page-bar\"><div class=\"dots\"><i></i><i></i><i></i></div><div class=\"title\">12 · Register</div><div class=\"url\">/register</div></div>
+  <div class=\"page-body\" style=\"display:grid;grid-template-columns:1fr 1fr;gap:0\">
+    <div style=\"padding:40px\">
+      <div class=\"label\">Join the Maison</div>
+      <h2 style=\"font-size:34px\">Create Account</h2>
+      <div class=\"grid g-2\" style=\"margin-top:18px\">
+        <div><div class=\"label\">First Name</div><div class=\"field\"></div></div>
+        <div><div class=\"label\">Last Name</div><div class=\"field\"></div></div>
+        <div style=\"grid-column:span 2\"><div class=\"label\">Email</div><div class=\"field\"></div></div>
+        <div><div class=\"label\">Mobile</div><div class=\"field\"></div></div>
+        <div><div class=\"label\">DOB</div><div class=\"field\"></div></div>
+        <div style=\"grid-column:span 2\"><div class=\"label\">Password</div><div class=\"field\"></div></div>
+        <div style=\"grid-column:span 2\"><div class=\"label\">Confirm Password</div><div class=\"field\"></div></div>
+      </div>
+      <div style=\"font-size:11px;color:var(--muted);margin-top:8px\">☐ I agree to the Terms & Privacy Policy</div>
+      <span class=\"btn gold\" style=\"width:100%;padding:12px;margin-top:12px\">Create Account</span>
+    </div>
+    <div class=\"ph gold\" style=\"min-height:520px\">EDITORIAL VISUAL</div>
+  </div>
+</div>
+
+<div class=\"page\">
+  <div class=\"page-bar\"><div class=\"dots\"><i></i><i></i><i></i></div><div class=\"title\">13 · Forgot Password</div><div class=\"url\">/forgot-password</div></div>
+  <div class=\"page-body\" style=\"padding:40px;text-align:center\">
+    <div class=\"modal\">
+      <h4 style=\"font-size:24px\">Forgot Password?</h4>
+      <p style=\"color:var(--muted);font-size:12px\">Enter your registered email and we'll send a recovery link.</p>
+      <div class=\"label\" style=\"text-align:left;margin-top:14px\">Email</div>
+      <div class=\"field\"></div>
+      <span class=\"btn solid\" style=\"width:100%;margin-top:12px;padding:12px\">Send Reset Link</span>
+      <div style=\"font-size:11px;color:var(--muted);margin-top:10px\">← Back to Sign In</div>
+    </div>
+  </div>
+</div>
+
+<div class=\"page\">
+  <div class=\"page-bar\"><div class=\"dots\"><i></i><i></i><i></i></div><div class=\"title\">14 · OTP Verification</div><div class=\"url\">/verify-otp</div></div>
+  <div class=\"page-body\" style=\"padding:40px;text-align:center\">
+    <div class=\"modal\">
+      <h4 style=\"font-size:24px\">Verify OTP</h4>
+      <p style=\"color:var(--muted);font-size:12px\">A 6-digit code has been sent to +91 98xx-xxxx-21</p>
+      <div style=\"display:flex;gap:8px;justify-content:center;margin-top:14px\">
+        <div class=\"field\" style=\"width:42px;justify-content:center\">4</div>
+        <div class=\"field\" style=\"width:42px;justify-content:center\">7</div>
+        <div class=\"field\" style=\"width:42px;justify-content:center\">2</div>
+        <div class=\"field\" style=\"width:42px;justify-content:center\">8</div>
+        <div class=\"field\" style=\"width:42px;justify-content:center\">_</div>
+        <div class=\"field\" style=\"width:42px;justify-content:center\">_</div>
+      </div>
+      <span class=\"btn solid\" style=\"width:100%;margin-top:14px;padding:12px\">Verify & Continue</span>
+      <div style=\"font-size:11px;color:var(--muted);margin-top:10px\">Resend in 00:24</div>
+    </div>
+  </div>
+</div>
+
+<!-- CUSTOMER DASHBOARD -->
+<div class=\"page\">
+  <div class=\"page-bar\"><div class=\"dots\"><i></i><i></i><i></i></div><div class=\"title\">15 · Customer Dashboard</div><div class=\"url\">/account</div></div>
+  <div class=\"page-body\">
+    <div class=\"grid\" style=\"grid-template-columns:240px 1fr;gap:18px\">
+      <div class=\"sidebar\">
+        <h4>Aanya M.</h4>
+        <span style=\"font-size:11px;color:var(--muted)\">Gold Member · 2,840 pts</span>
+        <hr class=\"dash\"/>
+        <div class=\"opt\" style=\"font-weight:600;color:var(--brown)\">Dashboard</div>
+        <div class=\"opt\">Profile</div>
+        <div class=\"opt\">Addresses</div>
+        <div class=\"opt\">Orders</div>
+        <div class=\"opt\">Wishlist</div>
+        <div class=\"opt\">Returns</div>
+        <div class=\"opt\">Notifications</div>
+        <div class=\"opt\">Coupons</div>
+        <div class=\"opt\">Loyalty Points</div>
+        <div class=\"opt\">Logout</div>
+      </div>
+      <div>
+        <div class=\"grid g-4\">
+          <div class=\"kpi\"><div class=\"l\">Total Orders</div><div class=\"v\">14</div><div class=\"d\">↑ 2 this month</div></div>
+          <div class=\"kpi\"><div class=\"l\">In Transit</div><div class=\"v\">2</div><div class=\"d\">Out for delivery</div></div>
+          <div class=\"kpi\"><div class=\"l\">Wishlist</div><div class=\"v\">8</div><div class=\"d\">3 back in stock</div></div>
+          <div class=\"kpi\"><div class=\"l\">Loyalty Pts</div><div class=\"v\">2,840</div><div class=\"d\">₹2,840 value</div></div>
+        </div>
+        <div class=\"panel\" style=\"margin-top:14px\">
+          <h4>Recent Orders <small>View all</small></h4>
+          <table class=\"wf\">
+            <tr><th>Order</th><th>Date</th><th>Items</th><th>Total</th><th>Status</th></tr>
+            <tr><td>PM-2026-09182</td><td>22 Dec 2025</td><td>3</td><td class=\"num\">₹6,20,750</td><td><span class=\"chip gold\">Shipped</span></td></tr>
+            <tr><td>PM-2026-09102</td><td>14 Dec 2025</td><td>1</td><td class=\"num\">₹2,45,000</td><td><span class=\"chip\">Delivered</span></td></tr>
+            <tr><td>PM-2026-08991</td><td>02 Dec 2025</td><td>2</td><td class=\"num\">₹3,80,000</td><td><span class=\"chip\">Delivered</span></td></tr>
+          </table>
+        </div>
+        <div class=\"grid g-2\" style=\"margin-top:14px\">
+          <div class=\"panel\"><h4>Address Book</h4><span style=\"font-size:11px;color:var(--muted)\">3 saved · default: Home</span></div>
+          <div class=\"panel\"><h4>Active Coupons</h4><span style=\"font-size:11px;color:var(--muted)\">FESTIVE26 · 10% off</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROFILE -->
+<div class=\"page\">
+  <div class=\"page-bar\"><div class=\"dots\"><i></i><i></i><i></i></div><div class=\"title\">16 · Profile</div><div class=\"url\">/account/profile</div></div>
+  <div class=\"page-body\">
+    <h2 style=\"font-size:26px;margin-bottom:10px\">My Profile</h2>
+    <div class=\"grid g-2\">
+      <div><div class=\"label\">First Name</div><div class=\"field\">Aanya</div></div>
+      <div><div class=\"label\">Last Name</div><div class=\"field\">Mehra</div></div>
+      <div><div class=\"label\">Email</div><div class=\"field\">aanya@example.com</div></div>
+      <div><div class=\"label\">Mobile</div><div class=\"field\">+91 98xxxxxx21</div></div>
+      <div><div class=\"label\">Gender</div><div class=\"field\">Female</div></div>
+      <div><div class=\"label\">DOB</div><div class=\"field\">12 March</div></div>
+      <div style=\"grid-column:span 2\"><div class=\"label\">Bio</div><div class=\"field\" style=\"height:80px\">Lover of heritage textiles…</div></div>
+    </div>
+    <span class=\"btn solid\" style=\"margin-top:14px\">Save Changes</span>
+  </div>
+</div>
+
+<!-- ADDRESSES, WISHLIST DUP, ORDER HISTORY, ORDER DETAILS, TRACKING, RETURNS, NOTIFICATIONS, COUPONS, LOYALTY -->
+<div class=\"page\">
+  <div class=\"page-bar\"><div class=\"dots\"><i></i><i></i><i></i></div><div class=\"title\">17 · Saved Addresses</div><div class=\"url\">/account/addresses</div></div>
+  <div class=\"page-body\">
+    <div style=\"display:flex;justify-content:space-between;margin-bottom:10px\"><h2 style=\"font-size:24px\">My Addresses</h2><span class=\"btn solid\">+ Add New</span></div>
+    <div class=\"grid g-3\">
+      <div class=\"panel\"><h4>Home <small>Default</small></h4><p style=\"font-size:11px;color:var(--muted)\">A-12, Sundar Nagar, New Delhi · 110001</p><div style=\"margin-top:8px\"><span class=\"chip\">Edit</span><span class=\"chip\">Delete</span></div></div>
+      <div class=\"panel\"><h4>Office</h4><p style=\"font-size:11px;color:var(--muted)\">Tower B, Cyber Hub, Gurugram · 122002</p><div style=\"margin-top:8px\"><span class=\"chip\">Edit</span><span class=\"chip\">Delete</span></div></div>
+      <div class=\"panel\"><h4>Parents'</h4><p style=\"font-size:11px;color:var(--muted)\">25, Civil Lines, Lucknow · 226001</p><div style=\"margin-top:8px\"><span class=\"chip\">Edit</span><span class=\"chip\">Delete</span></div></div>
+    </div>
+  </div>
+</div>
+
+<div class=\"page\">
+  <div class=\"page-bar\"><div class=\"dots\"><i></i><i></i><i></i></div><div class=\"title\">18 · Order History</div><div class=\"url\">/account/orders</div></div>
+  <div class=\"page-body\">
+    <div style=\"display:flex;justify-content:space-between;margin-bottom:10px\"><h2 style=\"font-size:24px\">Order History</h2><div><span class=\"chip\">All</span><span class=\"chip gold\">Active</span><span class=\"chip\">Delivered</span><span class=\"chip\">Cancelled</span></div></div>
+    <table class=\"wf\">
+      <tr><th>Order</th><th>Date</th><th>Items</th><th>Total</th><th>Payment</th><th>Status</th><th></th></tr>
+      <tr><td>PM-2026-09182</td><td>22 Dec 25</td><td>3</td><td class=\"num\">₹6,20,750</td><td>Razorpay</td><td><span class=\"chip gold\">Shipped</span></td><td>View</td></tr>
+      <tr><td>PM-2026-09102</td><td>14 Dec 25</td><td>1</td><td class=\"num\">₹2,45,000</td><td>UPI</td><td><span class=\"chip\">Delivered</span></td><td>View</td></tr>
+      <tr><td>PM-2026-08991</td><td>02 Dec 25</td><td>2</td><td class=\"num\">₹3,80,000</td><td>Card</td><td><span class=\"chip\">Delivered</span></td><td>View</td></tr>
+      <tr><td>PM-2026-08720</td><td>18 Nov 25</td><td>1</td><td class=\"num\">₹1,95,000</td><td>Card</td><td><span class=\"chip pink\">Returned</span></td><td>View</td></tr>
+    </table>
+  </div>
+</div>
+
+<div class=\"page\">
+  <div class=\"page-bar\"><div class=\"dots\"><i></i><i></i><i></i></div><div class=\"title\">19 · Order Details</div><div class=\"url\">/account/orders/PM-2026-09182</div></div>
+  <div class=\"page-body\">
+    <div style=\"display:flex;justify-content:space-between;align-items:flex-start\"><div><h2 style=\"font-size:26px\">Order #PM-2026-09182</h2><span style=\"font-size:11px;color:var(--muted)\">Placed 22 Dec 2025 · Razorpay · ₹6,20,750</span></div><div><span class=\"btn\">Invoice PDF</span> <span class=\"btn solid\">Track</span></div></div>
+    <div class=\"grid g-3\" style=\"margin-top:14px\">
+      <div class=\"panel\"><h4>Shipping</h4><p style=\"font-size:11px;color:var(--muted)\">Aanya M. · A-12 Sundar Nagar · Delhi 110001</p></div>
+      <div class=\"panel\"><h4>Billing</h4><p style=\"font-size:11px;color:var(--muted)\">Same as shipping</p></div>
+      <div class=\"panel\"><h4>Courier</h4><p style=\"font-size:11px;color:var(--muted)\">Bluedart · AWB 2391-0982</p></div>
+    </div>
+    <table class=\"wf\" style=\"margin-top:14px\">
+      <tr><th>Item</th><th>Variant</th><th>Qty</th><th>Price</th><th>Total</th></tr>
+      <tr><td>Rajwadi Patola</td><td>Rose · Zari</td><td>1</td><td class=\"num\">₹2,45,000</td><td class=\"num\">₹2,45,000</td></tr>
+      <tr><td>Padma Weave</td><td>Ivory</td><td>1</td><td class=\"num\">₹1,80,000</td><td class=\"num\">₹1,80,000</td></tr>
+      <tr><td>Meher Festive</td><td>Marigold</td><td>2</td><td class=\"num\">₹95,000</td><td class=\"num\">₹1,90,000</td></tr>
+    </table>
+  </div>
+</div>
+
+<div class=\"page\">
+  <div class=\"page-bar\"><div class=\"dots\"><i></i><i></i><i></i></div><div class=\"title\">20 · Order Tracking</div><div class=\"url\">/track/PM-2026-09182</div></div>
+  <div class=\"page-body\">
+    <h2 style=\"font-size:24px\">Tracking · #PM-2026-09182</h2>
+    <div class=\"ph soft\" style=\"height:140px;margin:12px 0\">MAP · COURIER LOCATION</div>
+    <div style=\"display:grid;grid-template-columns:repeat(5,1fr);gap:8px\">
+      <div class=\"panel\"><h4>✓</h4><span style=\"font-size:10px\">Placed · 22 Dec</span></div>
+      <div class=\"panel\"><h4>✓</h4><span style=\"font-size:10px\">Confirmed · 22 Dec</span></div>
+      <div class=\"panel\"><h4>✓</h4><span style=\"font-size:10px\">Packed · 23 Dec</span></div>
+      <div class=\"panel\" style=\"background:var(--gold-soft)\"><h4>●</h4><span style=\"font-size:10px\">In Transit · 26 Dec</span></div>
+      <div class=\"panel\"><h4>○</h4><span style=\"font-size:10px\">Delivery · 04 Jan</span></div>
+    </div>
+  </div>
+</div>
+
+<div class=\"page\">
+  <div class=\"page-bar\"><div class=\"dots\"><i></i><i></i><i></i></div><div class=\"title\">21 · Returns & Refunds</div><div class=\"url\">/account/returns</div></div>
+  <div class=\"page-body\">
+    <h2 style=\"font-size:24px;margin-bottom:10px\">Returns</h2>
+    <table class=\"wf\">
+      <tr><th>Return ID</th><th>Order</th><th>Item</th><th>Reason</th><th>Status</th><th>Refund</th></tr>
+      <tr><td>RT-4421</td><td>PM-2026-08720</td><td>Bridal Patola</td><td>Size Mismatch</td><td><span class=\"chip\">Approved</span></td><td class=\"num\">₹1,95,000</td></tr>
+      <tr><td>RT-4318</td><td>PM-2026-08501</td><td>Padma Weave</td><td>Damaged</td><td><span class=\"chip gold\">In Review</span></td><td class=\"num\">₹1,80,000</td></tr>
+    </table>
+    <span class=\"btn solid\" style=\"margin-top:14px\">+ Initiate New Return</span>
+  </div>
+</div>
+
+<div class=\"page\">
+  <div class=\"page-bar\"><div class=\"dots\"><i></i><i></i><i></i></div><div class=\"title\">22 · Notifications</div><div class=\"url\">/account/notifications</div></div>
+  <div class=\"page-body\">
+    <h2 style=\"font-size:24px;margin-bottom:10px\">Notifications</h2>
+    <div class=\"panel\" style=\"margin-bottom:8px\"><h4>Order Shipped <small>2h ago</small></h4><span style=\"font-size:11px;color:var(--muted)\">Your order #PM-2026-09182 is on its way.</span></div>
+    <div class=\"panel\" style=\"margin-bottom:8px\"><h4>Back in Stock <small>1d ago</small></h4><span style=\"font-size:11px;color:var(--muted)\">\"Padma Weave\" is available again.</span></div>
+    <div class=\"panel\" style=\"margin-bottom:8px\"><h4>New Collection <small>3d ago</small></h4><span style=\"font-size:11px;color:var(--muted)\">Festive Edit MMXXVI is live.</span></div>
+    <div class=\"panel\"><h4>Loyalty Reward <small>1w ago</small></h4><span style=\"font-size:11px;color:var(--muted)\">You earned 245 points.</span></div>
+  </div>
+</div>
+
+<div class=\"page\">
+  <div class=\"page-bar\"><div class=\"dots\"><i></i><i></i><i></i></div><div class=\"title\">23 · Coupons</div><div class=\"url\">/account/coupons</div></div>
+  <div class=\"page-body\">
+    <h2 style=\"font-size:24px;margin-bottom:10px\">My Coupons</h2>
+    <div class=\"grid g-3\">
+      <div class=\"panel\" style=\"background:var(--pink)\"><h4>FESTIVE26</h4><span style=\"font-size:11px\">10% off · Min ₹50,000 · Expires 31 Jan</span></div>
+      <div class=\"panel\" style=\"background:var(--gold-soft)\"><h4>GOLD2840</h4><span style=\"font-size:11px\">Loyalty redemption · Worth ₹2,840</span></div>
+      <div class=\"panel\" style=\"background:var(--cream-2)\"><h4>BRIDAL15</h4><span style=\"font-size:11px\">15% off bridal · Single use</span></div>
+    </div>
+  </div>
+</div>
+
+<div class=\"page\">
+  <div class=\"page-bar\"><div class=\"dots\"><i></i><i></i><i></i></div><div class=\"title\">24 · Loyalty Points</div><div class=\"url\">/account/loyalty</div></div>
+  <div class=\"page-body\">
+    <div class=\"grid g-3\">
+      <div class=\"kpi\"><div class=\"l\">Balance</div><div class=\"v\">2,840 pts</div><div class=\"d\">≈ ₹2,840</div></div>
+      <div class=\"kpi\"><div class=\"l\">Tier</div><div class=\"v\">Gold</div><div class=\"d\">2 orders to Platinum</div></div>
+      <div class=\"kpi\"><div class=\"l\">Lifetime</div><div class=\"v\">14,210</div><div class=\"d\">Earned since Mar 2023</div></div>
+    </div>
+    <div class=\"panel\" style=\"margin-top:14px\"><h4>Activity</h4>
+      <table class=\"wf\">
+        <tr><th>Date</th><th>Action</th><th>Points</th></tr>
+        <tr><td>22 Dec</td><td>Order PM-09182</td><td>+620</td></tr>
+        <tr><td>14 Dec</td><td>Review reward</td><td>+50</td></tr>
+        <tr><td>02 Dec</td><td>Order PM-08991</td><td>+380</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ============ CONTENT ============ -->
+<a id=\"content\"></a>
+<div class=\"section-head\"><div class=\"l\"><span>Section Three</span><h2>Content & Story</h2></div><div class=\"r\">Brand Surfaces</div></div>
+
+<div class=\"page\">
+  <div class=\"page-bar\"><div class=\"dots\"><i></i><i></i><i></i></div><div class=\"title\">25 · About Us</div><div class=\"url\">/about</div></div>
+  <div class=\"page-body\">
+    <div class=\"ph pink\" style=\"height:280px;margin-bottom:14px\">EDITORIAL · ATELIER</div>
+    <div class=\"grid g-2\" style=\"gap:30px\"><div><h2 style=\"font-size:32px\">The Maison</h2><p style=\"color:var(--muted);margin-top:10px\">For four centuries, the Salvi families of Patan have woven sarees on twin looms. We are their contemporary atelier.</p></div><div class=\"ph soft\" style=\"height:200px\">ATELIER PORTRAIT</div></div>
+    <div class=\"grid g-4\" style=\"margin-top:24px\">
+      <div class=\"panel\"><h4>1612</h4><span style=\"font-size:11px;color:var(--muted)\">First loom established</span></div>
+      <div class=\"panel\"><h4>84</h4><span style=\"font-size:11px;color:var(--muted)\">Traditional motifs</span></div>
+      <div class=\"panel\"><h4>6</h4><span style=\"font-size:11px;color:var(--muted)\">Months per saree</span></div>
+      <div class=\"panel\"><h4>42</h4><span style=\"font-size:11px;color:var(--muted)\">Master artisans</span></div>
+    </div>
+  </div>
+</div>
+
+<div class=\"page\">
+  <div class=\"page-bar\"><div class=\"dots\"><i></i><i></i><i></i></div><div class=\"title\">26 · Brand Story</div><div class=\"url\">/heritage</div></div>
+  <div class=\"page-body\">
+    <div class=\"ph dark\" style=\"height:280px\">CINEMATIC HEADER</div>
+    <div style=\"max-width:680px;margin:20px auto;text-align:center\"><h2 style=\"font-size:34px\">A Heritage in Threads</h2><p style=\"color:var(--muted);margin-top:10px\">Long-form narrative interspersed with archival imagery and motion.</p></div>
+    <div class=\"grid g-3\" style=\"margin-top:14px\"><div class=\"ph\" style=\"height:200px\">ARCHIVAL 1</div><div class=\"ph\" style=\"height:200px\">ARCHIVAL 2</div><div class=\"ph\" style=\"height:200px\">ARCHIVAL 3</div></div>
+  </div>
+</div>
+
+<div class=\"page\">
+  <div class=\"page-bar\"><div class=\"dots\"><i></i><i></i><i></i></div><div class=\"title\">27 · Gallery</div><div class=\"url\">/gallery</div></div>
+  <div class=\"page-body\">
+    <h2 style=\"font-size:28px;margin-bottom:10px\">Gallery</h2>
+    <div class=\"grid g-4\">
+      <div class=\"ph\" style=\"height:200px\">IMG</div><div class=\"ph pink\" style=\"height:200px\">IMG</div><div class=\"ph gold\" style=\"height:200px\">IMG</div><div class=\"ph\" style=\"height:200px\">IMG</div>
+      <div class=\"ph soft\" style=\"height:200px\">IMG</div><div class=\"ph\" style=\"height:200px\">IMG</div><div class=\"ph pink\" style=\"height:200px\">IMG</div><div class=\"ph gold\" style=\"height:200px\">IMG</div>
+    </div>
+  </div>
+</div>
+
+<div class=\"page\">
+  <div class=\"page-bar\"><div class=\"dots\"><i></i><i></i><i></i></div><div class=\"title\">28 · Lookbook</div><div class=\"url\">/lookbook</div></div>
+  <div class=\"page-body\">
+    <div class=\"ph dark\" style=\"height:320px;margin-bottom:14px\">LOOKBOOK COVER · FESTIVE MMXXVI</div>
+    <div class=\"grid g-2\">
+      <div class=\"ph\" style=\"height:320px\">LOOK 01 · The Marigold</div>
+      <div class=\"ph pink\" style=\"height:320px\">LOOK 02 · The Kumkum</div>
+      <div class=\"ph gold\" style=\"height:320px\">LOOK 03 · The Dusk</div>
+      <div class=\"ph soft\" style=\"height:320px\">LOOK 04 · The Sandalwood</div>
+    </div>
+  </div>
+</div>
+
+<div class=\"page\">
+  <div class=\"page-bar\"><div class=\"dots\"><i></i><i></i><i></i></div><div class=\"title\">29 · Blog · Journal</div><div class=\"url\">/journal</div></div>
+  <div class=\"page-body\">
+    <h2 style=\"font-size:28px;margin-bottom:10px\">The Journal</h2>
+    <div class=\"grid g-3\">
+      <div class=\"product\"><div class=\"img ph\">BLOG 1</div><div class=\"meta\"><div class=\"name\">Inside the Patan Atelier</div><div class=\"tag\">Heritage · 4 min read</div></div></div>
+      <div class=\"product\"><div class=\"img ph\">BLOG 2</div><div class=\"meta\"><div class=\"name\">The Anatomy of a Double-Ikat</div><div class=\"tag\">Craft · 6 min read</div></div></div>
+      <div class=\"product\"><div class=\"img ph\">BLOG 3</div><div class=\"meta\"><div class=\"name\">Caring for a Patola</div><div class=\"tag\">Care · 3 min read</div></div></div>
+      <div class=\"product\"><div class=\"img ph\">BLOG 4</div><div class=\"meta\"><div class=\"name\">Bridal Styling Notes</div><div class=\"tag\">Style · 5 min read</div></div></div>
+      <div class=\"product\"><div class=\"img ph\">BLOG 5</div><div class=\"meta\"><div class=\"name\">Master Weaver Profiles</div><div class=\"tag\">People · 8 min read</div></div></div>
+      <div class=\"product\"><div class=\"img ph\">BLOG 6</div><div class=\"meta\"><div class=\"name\">Festive Edit Notes</div><div class=\"tag\">Collection · 4 min read</div></div></div>
+    </div>
+  </div>
+</div>
+
+<div class=\"page\">
+  <div class=\"page-bar\"><div class=\"dots\"><i></i><i></i><i></i></div><div class=\"title\">30 · Blog Details</div><div class=\"url\">/journal/inside-the-patan-atelier</div></div>
+  <div class=\"page-body\" style=\"max-width:780px;margin:0 auto\">
+    <div class=\"label\">Heritage</div>
+    <h1 style=\"font-family:'Cormorant Garamond',serif;font-size:42px;color:var(--brown)\">Inside the Patan Atelier</h1>
+    <div style=\"font-size:11px;color:var(--muted);margin:8px 0\">By Studio Editorial · 4 min read · 18 Dec 2025</div>
+    <div class=\"ph\" style=\"height:360px;margin:14px 0\">ARTICLE HERO</div>
+    <p style=\"color:var(--ink);line-height:1.8\">Lorem ipsum heritage prose…</p>
+    <div class=\"ph soft\" style=\"height:160px;margin:14px 0\">PULL QUOTE</div>
+    <p style=\"color:var(--ink);line-height:1.8\">Continued narrative…</p>
+  </div>
+</div>
+
+<div class=\"page\">
+  <div class=\"page-bar\"><div class=\"dots\"><i></i><i></i><i></i></div><div class=\"title\">31 · Reviews</div><div class=\"url\">/reviews</div></div>
+  <div class=\"page-body\">
+    <h2 style=\"font-size:28px\">Customer Reviews · 1,420</h2>
+    <div class=\"grid g-2\" style=\"margin-top:12px\">
+      <div class=\"panel\"><h4>★ 4.9 / 5</h4>
+        <table class=\"wf\"><tr><td>5★</td><td class=\"ph\" style=\"height:8px\"></td><td>72%</td></tr><tr><td>4★</td><td class=\"ph\" style=\"height:8px\"></td><td>18%</td></tr><tr><td>3★</td><td class=\"ph\" style=\"height:8px\"></td><td>6%</td></tr><tr><td>2★</td><td class=\"ph\" style=\"height:8px\"></td><td>3%</td></tr><tr><td>1★</td><td class=\"ph\" style=\"height:8px\"></td><td>1%</td></tr></table>
+      </div>
+      <div class=\"panel\"><h4>Featured Review</h4><p style=\"color:var(--muted);font-size:11px\">\"An heirloom in every sense. Worth the wait.\" — Verified Buyer</p></div>
+    </div>
+    <div class=\"grid g-2\" style=\"margin-top:12px\">
+      <div class=\"panel\"><h4>★★★★★ · Aanya</h4><p style=\"font-size:11px;color:var(--muted)\">\"Stunning craftsmanship and packaging.\"</p></div>
+      <div class=\"panel\"><h4>★★★★★ · Riya</h4><p style=\"font-size:11px;color:var(--muted)\">\"True heritage.\"</p></div>
+      <div class=\"panel\"><h4>★★★★☆ · Meera</h4><p style=\"font-size:11px;color:var(--muted)\">\"Delivery took a week but quality is unmatched.\"</p></div>
+      <div class=\"panel\"><h4>★★★★★ · Ishita</h4><p style=\"font-size:11px;color:var(--muted)\">\"Will buy again.\"</p></div>
+    </div>
+  </div>
+</div>
+
+<div class=\"page\">
+  <div class=\"page-bar\"><div class=\"dots\"><i></i><i></i><i></i></div><div class=\"title\">32 · FAQ</div><div class=\"url\">/faq</div></div>
+  <div class=\"page-body\">
+    <h2 style=\"font-size:28px;margin-bottom:10px\">Frequently Asked</h2>
+    <div class=\"panel\" style=\"margin-bottom:8px\"><h4>How long is a Patola woven?</h4><span style=\"font-size:11px;color:var(--muted)\">Each saree takes 4-6 months on twin looms.</span></div>
+    <div class=\"panel\" style=\"margin-bottom:8px\"><h4>Do you ship internationally?</h4><span style=\"font-size:11px;color:var(--muted)\">Yes, insured worldwide shipping.</span></div>
+    <div class=\"panel\" style=\"margin-bottom:8px\"><h4>What is your return policy?</h4><span style=\"font-size:11px;color:var(--muted)\">7-day return on unworn pieces with authenticity tag intact.</span></div>
+    <div class=\"panel\" style=\"margin-bottom:8px\"><h4>How do I authenticate?</h4><span style=\"font-size:11px;color:var(--muted)\">Silk-Mark, GI tag and hologram included.</span></div>
+    <div class=\"panel\"><h4>Do you offer custom commissions?</h4><span style=\"font-size:11px;color:var(--muted)\">Yes, via concierge enquiry.</span></div>
+  </div>
+</div>
+
+<div class=\"page\">
+  <div class=\"page-bar\"><div class=\"dots\"><i></i><i></i><i></i></div><div class=\"title\">33 · Contact Us</div><div class=\"url\">/contact</div></div>
+  <div class=\"page-body\">
+    <div class=\"grid g-2\">
+      <div>
+        <h2 style=\"font-size:28px\">Concierge</h2>
+        <p style=\"color:var(--muted);font-size:12px;margin:8px 0\">Speak to our atelier team.</p>
+        <div class=\"grid g-2\">
+          <div><div class=\"label\">Name</div><div class=\"field\"></div></div>
+          <div><div class=\"label\">Email</div><div class=\"field\"></div></div>
+          <div><div class=\"label\">Phone</div><div class=\"field\"></div></div>
+          <div><div class=\"label\">Subject</div><div class=\"field\"></div></div>
+          <div style=\"grid-column:span 2\"><div class=\"label\">Message</div><div class=\"field\" style=\"height:120px\"></div></div>
+        </div>
+        <span class=\"btn solid\" style=\"margin-top:12px\">Send Enquiry</span>
+      </div>
+      <div>
+        <div class=\"ph pink\" style=\"height:200px;margin-bottom:10px\">MAP · ATELIER · PATAN</div>
+        <div class=\"panel\"><h4>Atelier</h4><span style=\"font-size:11px;color:var(--muted)\">12, Salvi Lane, Patan, Gujarat 384265</span></div>
+        <div class=\"panel\" style=\"margin-top:8px\"><h4>Concierge</h4><span style=\"font-size:11px;color:var(--muted)\">+91 79xx-xxxx-12 · concierge@patolamaison.com</span></div>
+        <div class=\"panel\" style=\"margin-top:8px\"><h4>Hours</h4><span style=\"font-size:11px;color:var(--muted)\">Mon-Sat · 10:00–19:00 IST</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LEGAL -->
+<a id=\"legal\"></a>
+<div class=\"section-head\"><div class=\"l\"><span>Section Four</span><h2>Policy & Legal</h2></div><div class=\"r\">Compliance Pages</div></div>
+
+<div class=\"page\">
+  <div class=\"page-bar\"><div class=\"dots\"><i></i><i></i><i></i></div><div class=\"title\">34 · Privacy Policy</div><div class=\"url\">/privacy</div></div>
+  <div class=\"page-body\" style=\"max-width:780px;margin:0 auto\">
+    <h2 style=\"font-size:28px\">Privacy Policy</h2>
+    <div class=\"label\" style=\"margin-top:10px\">Last updated 1 Dec 2025</div>
+    <div class=\"ph soft\" style=\"height:24px;margin:14px 0\">1 · Information We Collect</div>
+    <div class=\"ph soft\" style=\"height:80px\"></div>
+    <div class=\"ph soft\" style=\"height:24px;margin:14px 0\">2 · How We Use Data</div>
+    <div class=\"ph soft\" style=\"height:80px\"></div>
+    <div class=\"ph soft\" style=\"height:24px;margin:14px 0\">3 · Cookies & Tracking</div>
+    <div class=\"ph soft\" style=\"height:80px\"></div>
+    <div class=\"ph soft\" style=\"height:24px;margin:14px 0\">4 · Your Rights</div>
+    <div class=\"ph soft\" style=\"height:80px\"></div>
+  </div>
+</div>
+
+<div class=\"page\">
+  <div class=\"page-bar\"><div class=\"dots\"><i></i><i></i><i></i></div><div class=\"title\">35 · Terms & Conditions</div><div class=\"url\">/terms</div></div>
+  <div class=\"page-body\" style=\"max-width:780px;margin:0 auto\">
+    <h2 style=\"font-size:28px\">Terms & Conditions</h2>
+    <div class=\"ph soft\" style=\"height:24px;margin:14px 0\">1 · Acceptance of Terms</div><div class=\"ph soft\" style=\"height:80px\"></div>
+    <div class=\"ph soft\" style=\"height:24px;margin:14px 0\">2 · Account & Purchase</div><div class=\"ph soft\" style=\"height:80px\"></div>
+    <div class=\"ph soft\" style=\"height:24px;margin:14px 0\">3 · Intellectual Property</div><div class=\"ph soft\" style=\"height:80px\"></div>
+    <div class=\"ph soft\" style=\"height:24px;margin:14px 0\">4 · Limitation of Liability</div><div class=\"ph soft\" style=\"height:80px\"></div>
+  </div>
+</div>
+
+<div class=\"page\">
+  <div class=\"page-bar\"><div class=\"dots\"><i></i><i></i><i></i></div><div class=\"title\">36 · Return Policy</div><div class=\"url\">/return-policy</div></div>
+  <div class=\"page-body\" style=\"max-width:780px;margin:0 auto\">
+    <h2 style=\"font-size:28px\">Return Policy</h2>
+    <div class=\"grid g-3\" style=\"margin-top:14px\">
+      <div class=\"panel\"><h4>7 Days</h4><span style=\"font-size:11px;color:var(--muted)\">Return window</span></div>
+      <div class=\"panel\"><h4>Free</h4><span style=\"font-size:11px;color:var(--muted)\">Reverse pickup</span></div>
+      <div class=\"panel\"><h4>5 Days</h4><span style=\"font-size:11px;color:var(--muted)\">Refund timeline</span></div>
+    </div>
+    <div class=\"ph soft\" style=\"height:120px;margin-top:14px\">POLICY CONTENT</div>
+  </div>
+</div>
+
+<div class=\"page\">
+  <div class=\"page-bar\"><div class=\"dots\"><i></i><i></i><i></i></div><div class=\"title\">37 · Shipping Policy</div><div class=\"url\">/shipping-policy</div></div>
+  <div class=\"page-body\" style=\"max-width:780px;margin:0 auto\">
+    <h2 style=\"font-size:28px\">Shipping Policy</h2>
+    <table class=\"wf\" style=\"margin-top:14px\">
+      <tr><th>Region</th><th>Delivery</th><th>Cost</th></tr>
+      <tr><td>Domestic India</td><td>3–6 days</td><td>Free over ₹15,000</td></tr>
+      <tr><td>South Asia</td><td>5–8 days</td><td>₹2,000</td></tr>
+      <tr><td>Worldwide</td><td>7–14 days</td><td>₹4,500</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ============================================== -->
+<!-- ============== ADMIN PANEL =================== -->
+<!-- ============================================== -->
+<a id=\"admin\"></a>
+<div class=\"section-head\"><div class=\"l\"><span>Section Five</span><h2>Administrative Control Panel</h2></div><div class=\"r\">Internal Operations</div></div>
+
+<!-- ADMIN LOGIN -->
+<div class=\"page\">
+  <div class=\"page-bar\"><div class=\"dots\"><i></i><i></i><i></i></div><div class=\"title\">38 · Admin Login</div><div class=\"url\">/admin/login</div></div>
+  <div class=\"page-body\" style=\"display:grid;grid-template-columns:1fr 1fr\">
+    <div class=\"ph dark\" style=\"min-height:380px\">EDITORIAL · ATELIER MARK</div>
+    <div style=\"padding:40px;background:#fff\">
+      <div class=\"label\">Administrator Access</div>
+      <h2 style=\"font-size:30px\">Patola · Atelier OS</h2>
+      <div class=\"label\" style=\"margin-top:18px\">Email</div><div class=\"field\">admin@patolamaison.com</div>
+      <div class=\"label\" style=\"margin-top:10px\">Password</div><div class=\"field\">••••••••••</div>
+      <div class=\"label\" style=\"margin-top:10px\">2FA Code</div><div class=\"field\">— — — — — —</div>
+      <span class=\"btn solid\" style=\"width:100%;margin-top:14px;padding:12px\">Authenticate</span>
+      <div style=\"font-size:10px;color:var(--muted);margin-top:10px;letter-spacing:1px\">RESTRICTED · IP-WHITELISTED</div>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN DASHBOARD -->
+<div class=\"page\">
+  <div class=\"page-bar\"><div class=\"dots\"><i></i><i></i><i></i></div><div class=\"title\">39 · Dashboard Overview</div><div class=\"url\">/admin</div></div>
+  <div class=\"page-body\">
+    <div class=\"admin\">
+      <div class=\"aside\">
+        <div class=\"brand\">PATOLA · OS</div>
+        <div class=\"grp\">Overview</div>
+        <div class=\"it active\">Dashboard</div>
+        <div class=\"grp\">Catalog</div>
+        <div class=\"it\">Categories</div>
+        <div class=\"it\">Subcategories</div>
+        <div class=\"it\">Collections</div>
+        <div class=\"it\">Products <small>1.2k</small></div>
+        <div class=\"it\">Variants</div>
+        <div class=\"it\">Inventory</div>
+        <div class=\"grp\">Commerce</div>
+        <div class=\"it\">Orders <small>42</small></div>
+        <div class=\"it\">Returns</div>
+        <div class=\"it\">Refunds</div>
+        <div class=\"it\">Shipping</div>
+        <div class=\"it\">Couriers</div>
+        <div class=\"it\">Payments</div>
+        <div class=\"it\">Razorpay</div>
+        <div class=\"grp\">Marketing</div>
+        <div class=\"it\">Coupons</div>
+        <div class=\"it\">Offers</div>
+        <div class=\"it\">Banners</div>
+        <div class=\"it\">Homepage CMS</div>
+        <div class=\"it\">Blog</div>
+        <div class=\"it\">Reviews</div>
+        <div class=\"grp\">CRM</div>
+        <div class=\"it\">Customers</div>
+        <div class=\"it\">Support</div>
+        <div class=\"it\">Enquiries</div>
+        <div class=\"it\">Newsletter</div>
+        <div class=\"it\">Email Templates</div>
+        <div class=\"it\">Notifications</div>
+        <div class=\"grp\">Reports</div>
+        <div class=\"it\">Sales</div>
+        <div class=\"it\">Revenue</div>
+        <div class=\"it\">Products</div>
+        <div class=\"it\">Customers</div>
+        <div class=\"grp\">System</div>
+        <div class=\"it\">Users</div>
+        <div class=\"it\">Staff</div>
+        <div class=\"it\">Roles</div>
+        <div class=\"it\">Permissions</div>
+        <div class=\"it\">SEO</div>
+        <div class=\"it\">Social</div>
+        <div class=\"it\">Settings</div>
+        <div class=\"it\">Backup</div>
+        <div class=\"it\">Security</div>
+        <div class=\"it\">Audit Logs</div>
+      </div>
+      <div class=\"main\">
+        <div class=\"topbar\">
+          <div class=\"search\">⌕ Search orders, customers, SKUs…</div>
+          <div class=\"right\"><span>Dec 2025 ▾</span><span>🔔 12</span><div class=\"avatar\">A</div></div>
+        </div>
+        <div class=\"grid g-4\">
+          <div class=\"kpi\"><div class=\"l\">Revenue (MTD)</div><div class=\"v\">₹84.2L</div><div class=\"d\">↑ 18.4%</div></div>
+          <div class=\"kpi\"><div class=\"l\">Orders</div><div class=\"v\">312</div><div class=\"d\">↑ 22 today</div></div>
+          <div class=\"kpi\"><div class=\"l\">AOV</div><div class=\"v\">₹2.7L</div><div class=\"d\">↑ 4.1%</div></div>
+          <div class=\"kpi\"><div class=\"l\">Conversion</div><div class=\"v\">3.42%</div><div class=\"d\">↑ 0.6%</div></div>
+        </div>
+        <div class=\"grid\" style=\"grid-template-columns:2fr 1fr;gap:14px;margin-top:14px\">
+          <div class=\"panel\">
+            <h4>Revenue Trend <small>Last 30 days</small></h4>
+            <div class=\"chart-line\">
+              <svg viewBox=\"0 0 600 160\" preserveAspectRatio=\"none\">
+                <polyline fill=\"none\" stroke=\"#C9A86A\" stroke-width=\"2\" points=\"0,120 40,110 80,90 120,100 160,70 200,80 240,60 280,75 320,50 360,55 400,40 440,55 480,30 520,45 560,25 600,35\"/>
+                <polyline fill=\"rgba(201,168,106,.15)\" stroke=\"none\" points=\"0,120 40,110 80,90 120,100 160,70 200,80 240,60 280,75 320,50 360,55 400,40 440,55 480,30 520,45 560,25 600,35 600,160 0,160\"/>
+              </svg>
+            </div>
+          </div>
+          <div class=\"panel\">
+            <h4>Channel Mix</h4>
+            <div class=\"chart-donut\"><div class=\"ring\"></div><ul><li><i style=\"background:var(--gold)\"></i>Direct 40%</li><li><i style=\"background:var(--pink-2)\"></i>Search 25%</li><li><i style=\"background:var(--brown-2)\"></i>Social 20%</li><li><i style=\"background:var(--grey-2)\"></i>Email 15%</li></ul></div>
+          </div>
+        </div>
+        <div class=\"grid\" style=\"grid-template-columns:1fr 1fr;gap:14px;margin-top:14px\">
+          <div class=\"panel\">
+            <h4>Recent Orders</h4>
+            <table class=\"wf\">
+              <tr><th>#</th><th>Customer</th><th>Total</th><th>Status</th></tr>
+              <tr><td>PM-09182</td><td>Aanya M.</td><td class=\"num\">₹6,20,750</td><td><span class=\"chip gold\">Shipped</span></td></tr>
+              <tr><td>PM-09181</td><td>Ishita S.</td><td class=\"num\">₹2,45,000</td><td><span class=\"chip\">Pending</span></td></tr>
+              <tr><td>PM-09180</td><td>Riya P.</td><td class=\"num\">₹1,80,000</td><td><span class=\"chip\">Paid</span></td></tr>
+              <tr><td>PM-09179</td><td>Meera J.</td><td class=\"num\">₹3,20,000</td><td><span class=\"chip\">Packed</span></td></tr>
+            </table>
+          </div>
+          <div class=\"panel\">
+            <h4>Top Products</h4>
+            <div class=\"chart-bar\"><div style=\"height:80%\"></div><div style=\"height:65%\"></div><div style=\"height:90%\"></div><div style=\"height:50%\"></div><div style=\"height:70%\"></div><div style=\"height:40%\"></div><div style=\"height:60%\"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- USERS / STAFF / ROLES / PERMISSIONS -->
+<div class=\"page\">
+  <div class=\"page-bar\"><div class=\"dots\"><i></i><i></i><i></i></div><div class=\"title\">40 · User Management</div><div class=\"url\">/admin/users</div></div>
+  <div class=\"page-body\">
+    <div class=\"admin\">
+      <div class=\"aside\"><div class=\"brand\">PATOLA · OS</div><div class=\"it active\">Users</div><div class=\"it\">Customers</div><div class=\"it\">Staff</div><div class=\"it\">Roles</div><div class=\"it\">Permissions</div></div>
+      <div class=\"main\">
+        <div class=\"topbar\"><div class=\"search\">⌕ Search users…</div><div class=\"right\"><span class=\"btn solid\">+ Invite User</span></div></div>
+        <div class=\"panel\">
+          <h4>Users · 1,420 <small>+12 this week</small></h4>
+          <table class=\"wf\">
+            <tr><th>ID</th><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th>Last Active</th><th>Actions</th></tr>
+            <tr><td>U-001</td><td>Arjun Salvi</td><td>arjun@patolamaison.com</td><td>Super Admin</td><td><span class=\"chip gold\">Active</span></td><td>2h ago</td><td>⋯</td></tr>
+            <tr><td>U-002</td><td>Devika Rao</td><td>devika@patolamaison.com</td><td>Catalog Manager</td><td><span class=\"chip gold\">Active</span></td><td>1h ago</td><td>⋯</td></tr>
+            <tr><td>U-003</td><td>Karan Shah</td><td>karan@patolamaison.com</td><td>Order Manager</td><td><span class=\"chip\">Idle</span></td><td>1d ago</td><td>⋯</td></tr>
+            <tr><td>U-004</td><td>Naina Kapoor</td><td>naina@patolamaison.com</td><td>Support</td><td><span class=\"chip pink\">Suspended</span></td><td>4d ago</td><td>⋯</td></tr>
+          </table>
+          <div class=\"pager\"><span>‹</span><span class=\"active\">1</span><span>2</span><span>3</span><span>›</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class=\"page\">
+  <div class=\"page-bar\"><div class=\"dots\"><i></i><i></i><i></i></div><div class=\"title\">41 · Customer Management</div><div class=\"url\">/admin/customers</div></div>
+  <div class=\"page-body\">
+    <div class=\"grid g-4\" style=\"margin-bottom:12px\">
+      <div class=\"kpi\"><div class=\"l\">Total</div><div class=\"v\">8,420</div><div class=\"d\">↑ 312 MTD</div></div>
+      <div class=\"kpi\"><div class=\"l\">Gold Tier</div><div class=\"v\">820</div><div class=\"d\">9.7%</div></div>
+      <div class=\"kpi\"><div class=\"l\">LTV Avg</div><div class=\"v\">₹4.1L</div><div class=\"d\">↑ 6%</div></div>
+      <div class=\"kpi\"><div class=\"l\">Churn (90d)</div><div class=\"v\">2.4%</div><div class=\"d\">↓ 0.3</div></div>
+    </div>
+    <div class=\"panel\"><h4>Customers <small>Segments · Filters</small></h4>
+      <table class=\"wf\"><tr><th>ID</th><th>Customer</th><th>Email</th><th>Orders</th><th>LTV</th><th>Tier</th><th>Last Order</th></tr>
+        <tr><td>C-9182</td><td>Aanya M.</td><td>aanya@x.com</td><td>14</td><td class=\"num\">₹18.2L</td><td>Gold</td><td>22 Dec</td></tr>
+        <tr><td>C-9181</td><td>Ishita S.</td><td>ishita@x.com</td><td>9</td><td class=\"num\">₹12.4L</td><td>Gold</td><td>21 Dec</td></tr>
+        <tr><td>C-9180</td><td>Riya P.</td><td>riya@x.com</td><td>5</td><td class=\"num\">₹6.8L</td><td>Silver</td><td>19 Dec</td></tr>
+        <tr><td>C-9179</td><td>Meera J.</td><td>meera@x.com</td><td>3</td><td class=\"num\">₹4.1L</td><td>Silver</td><td>18 Dec</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class=\"page\">
+  <div class=\"page-bar\"><div class=\"dots\"><i></i><i></i><i></i></div><div class=\"title\">42 · Staff · Roles · Permissions</div><div class=\"url\">/admin/access</div></div>
+  <div class=\"page-body\">
+    <div class=\"grid g-3\">
+      <div class=\"panel\"><h4>Staff · 24</h4>
+        <table class=\"wf\"><tr><th>Name</th><th>Dept</th><th>Role</th></tr>
+          <tr><td>Devika R.</td><td>Catalog</td><td>Manager</td></tr>
+          <tr><td>Karan S.</td><td>Orders</td><td>Manager</td></tr>
+          <tr><td>Naina K.</td><td>Support</td><td>Agent</td></tr>
+        </table>
+      </div>
+      <div class=\"panel\"><h4>Roles</h4>
+        <span class=\"chip gold\">Super Admin</span><span class=\"chip\">Catalog Mgr</span><span class=\"chip\">Order Mgr</span><span class=\"chip\">Support</span><span class=\"chip\">Finance</span><span class=\"chip\">CMS Editor</span>
+      </div>
+      <div class=\"panel\"><h4>Permissions Matrix</h4>
+        <table class=\"wf\"><tr><th>Module</th><th>S.Admin</th><th>Catalog</th><th>Order</th></tr>
+          <tr><td>Products</td><td>✓</td><td>✓</td><td>—</td></tr>
+          <tr><td>Orders</td><td>✓</td><td>—</td><td>✓</td></tr>
+          <tr><td>Settings</td><td>✓</td><td>—</td><td>—</td></tr>
+          <tr><td>Reports</td><td>✓</td><td>✓</td><td>✓</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CATALOG -->
+<div class=\"page\">
+  <div class=\"page-bar\"><div class=\"dots\"><i></i><i></i><i></i></div><div class=\"title\">43 · Category / Subcategory / Collection Mgmt</div><div class=\"url\">/admin/catalog</div></div>
+  <div class=\"page-body\">
+    <div class=\"grid g-3\">
+      <div class=\"panel\"><h4>Categories <small>+ New</small></h4>
+        <table class=\"wf\"><tr><th>Name</th><th>Products</th><th></th></tr>
+          <tr><td>Bridal</td><td>320</td><td>✎</td></tr>
+          <tr><td>Festive</td><td>510</td><td>✎</td></tr>
+          <tr><td>Contemporary</td><td>840</td><td>✎</td></tr>
+          <tr><td>Archive</td><td>120</td><td>✎</td></tr>
+        </table>
+      </div>
+      <div class=\"panel\"><h4>Subcategories <small>+ New</small></h4>
+        <table class=\"wf\"><tr><th>Parent</th><th>Sub</th><th></th></tr>
+          <tr><td>Bridal</td><td>Heirloom</td><td>✎</td></tr>
+          <tr><td>Bridal</td><td>Reception</td><td>✎</td></tr>
+          <tr><td>Festive</td><td>Diwali Edit</td><td>✎</td></tr>
+          <tr><td>Contemporary</td><td>Daywear</td><td>✎</td></tr>
+        </table>
+      </div>
+      <div class=\"panel\"><h4>Collections <small>+ New</small></h4>
+        <table class=\"wf\"><tr><th>Collection</th><th>Pieces</th><th>Status</th></tr>
+          <tr><td>Festive MMXXVI</td><td>42</td><td><span class=\"chip gold\">Live</span></td></tr>
+          <tr><td>Bridal Archive</td><td>28</td><td><span class=\"chip\">Draft</span></td></tr>
+          <tr><td>Maison Capsule</td><td>12</td><td><span class=\"chip\">Scheduled</span></td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PRODUCT MGMT -->
+<div class=\"page\">
+  <div class=\"page-bar\"><div class=\"dots\"><i></i><i></i><i></i></div><div class=\"title\">44 · Product Management</div><div class=\"url\">/admin/products</div></div>
+  <div class=\"page-body\">
+    <div class=\"topbar\" style=\"background:#fff;border:1px solid var(--line);padding:10px 14px;display:flex;justify-content:space-between\"><div class=\"search\" style=\"background:var(--cream);padding:6px 10px;border:1px solid var(--line)\">⌕ Search products</div><div><span class=\"btn\">Import CSV</span> <span class=\"btn solid\">+ New Product</span></div></div>
+    <div style=\"margin:10px 0\"><span class=\"chip gold\">All 1,420</span><span class=\"chip\">Published 1,180</span><span class=\"chip\">Drafts 122</span><span class=\"chip\">Out of Stock 80</span><span class=\"chip pink\">Low Stock 38</span></div>
+    <table class=\"wf\">
+      <tr><th>Image</th><th>SKU</th><th>Name</th><th>Category</th><th>Price</th><th>Stock</th><th>Status</th><th></th></tr>
+      <tr><td class=\"ph\" style=\"height:50px;width:60px\">IMG</td><td>PM-RJ-091</td><td>Rajwadi Patola</td><td>Bridal</td><td class=\"num\">₹2,45,000</td><td>4</td><td><span class=\"chip gold\">Live</span></td><td>⋯</td></tr>
+      <tr><td class=\"ph\" style=\"height:50px;width:60px\">IMG</td><td>PM-PD-072</td><td>Padma Weave</td><td>Festive</td><td class=\"num\">₹1,80,000</td><td>12</td><td><span class=\"chip gold\">Live</span></td><td>⋯</td></tr>
+      <tr><td class=\"ph\" style=\"height:50px;width:60px\">IMG</td><td>PM-SR-018</td><td>Surya Brocade</td><td>Bridal</td><td class=\"num\">₹3,20,000</td><td>2</td><td><span class=\"chip pink\">Low</span></td><td>⋯</td></tr>
+      <tr><td class=\"ph\" style=\"height:50px;width:60px\">IMG</td><td>PM-MH-104</td><td>Meher Festive</td><td>Festive</td><td class=\"num\">₹95,000</td><td>0</td><td><span class=\"chip\">OOS</span></td><td>⋯</td></tr>
+    </table>
+  </div>
+</div>
+
+<div class=\"page\">
+  <div class=\"page-bar\"><div class=\"dots\"><i></i><i></i><i></i></div><div class=\"title\">45 · Product Variants & Inventory</div><div class=\"url\">/admin/products/PM-RJ-091/variants</div></div>
+  <div class=\"page-body\">
+    <div class=\"grid\" style=\"grid-template-columns:1fr 2fr;gap:14px\">
+      <div class=\"panel\"><h4>Rajwadi Patola</h4><div class=\"ph\" style=\"height:200px;margin:10px 0\">PRIMARY IMG</div>
+        <table class=\"wf\"><tr><td>SKU</td><td>PM-RJ-091</td></tr><tr><td>Category</td><td>Bridal</td></tr><tr><td>Price</td><td>₹2,45,000</td></tr></table>
+      </div>
+      <div class=\"panel\"><h4>Variants <small>+ Add</small></h4>
+        <table class=\"wf\">
+          <tr><th>Variant</th><th>Colour</th><th>Border</th><th>SKU</th><th>Stock</th><th>Price</th></tr>
+          <tr><td>V1</td><td>Rose</td><td>Zari</td><td>PM-RJ-091-RZ</td><td>2</td><td class=\"num\">₹2,45,000</td></tr>
+          <tr><td>V2</td><td>Marigold</td><td>Zari</td><td>PM-RJ-091-MZ</td><td>1</td><td class=\"num\">₹2,45,000</td></tr>
+          <tr><td>V3</td><td>Ivory</td><td>Plain</td><td>PM-RJ-091-IP</td><td>0</td><td class=\"num\">₹2,30,000</td></tr>
+          <tr><td>V4</td><td>Maroon</td><td>Tassel</td><td>PM-RJ-091-MT</td><td>1</td><td class=\"num\">₹2,60,000</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class=\"page\">
+  <div class=\"page-bar\"><div class=\"dots\"><i></i><i></i><i></i></div><div class=\"title\">46 · Inventory · Stock · Low Stock Alerts</div><div class=\"url\">/admin/inventory</div></div>
+  <div class=\"page-body\">
+    <div class=\"grid g-4\" style=\"margin-bottom:12px\">
+      <div class=\"kpi\"><div class=\"l\">Total SKUs</div><div class=\"v\">2,840</div></div>
+      <div class=\"kpi\"><div class=\"l\">In Stock</div><div class=\"v\">2,612</div></div>
+      <div class=\"kpi\"><div class=\"l\">Low Stock</div><div class=\"v\">38</div><div class=\"d\" style=\"color:#C97A7A\">Action needed</div></div>
+      <div class=\"kpi\"><div class=\"l\">Out of Stock</div><div class=\"v\">80</div></div>
+    </div>
+    <div class=\"panel\"><h4>Low Stock Alerts</h4>
+      <table class=\"wf\">
+        <tr><th>SKU</th><th>Product</th><th>Warehouse</th><th>Available</th><th>Reorder Lvl</th><th>Action</th></tr>
+        <tr><td>PM-SR-018</td><td>Surya Brocade</td><td>Patan-01</td><td>2</td><td>5</td><td><span class=\"btn pill\">Reorder</span></td></tr>
+        <tr><td>PM-MH-104</td><td>Meher Festive</td><td>Patan-02</td><td>0</td><td>10</td><td><span class=\"btn pill\">Reorder</span></td></tr>
+        <tr><td>PM-PD-072</td><td>Padma Weave</td><td>Patan-01</td><td>3</td><td>8</td><td><span class=\"btn pill\">Reorder</span></td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ORDERS -->
+<div class=\"page\">
+  <div class=\"page-bar\"><div class=\"dots\"><i></i><i></i><i></i></div><div class=\"title\">47 · Order Management</div><div class=\"url\">/admin/orders</div></div>
+  <div class=\"page-body\">
+    <div style=\"display:flex;justify-content:space-between;margin-bottom:10px\"><div><span class=\"chip gold\">All 312</span><span class=\"chip\">Pending 18</span><span class=\"chip\">Paid 220</span><span class=\"chip\">Shipped 60</span><span class=\"chip\">Delivered 12</span><span class=\"chip pink\">Cancelled 2</span></div><div><span class=\"btn\">Export</span></div></div>
+    <table class=\"wf\">
+      <tr><th>Order</th><th>Customer</th><th>Date</th><th>Items</th><th>Total</th><th>Payment</th><th>Status</th><th>Courier</th><th></th></tr>
+      <tr><td>PM-09182</td><td>Aanya M.</td><td>22 Dec</td><td>3</td><td class=\"num\">₹6,20,750</td><td>Razorpay</td><td><span class=\"chip gold\">Shipped</span></td><td>BlueDart</td><td>⋯</td></tr>
+      <tr><td>PM-09181</td><td>Ishita S.</td><td>22 Dec</td><td>1</td><td class=\"num\">₹2,45,000</td><td>UPI</td><td><span class=\"chip\">Pending</span></td><td>—</td><td>⋯</td></tr>
+      <tr><td>PM-09180</td><td>Riya P.</td><td>21 Dec</td><td>1</td><td class=\"num\">₹1,80,000</td><td>Card</td><td><span class=\"chip\">Paid</span></td><td>DTDC</td><td>⋯</td></tr>
+      <tr><td>PM-09179</td><td>Meera J.</td><td>20 Dec</td><td>2</td><td class=\"num\">₹3,20,000</td><td>NB</td><td><span class=\"chip\">Packed</span></td><td>BlueDart</td><td>⋯</td></tr>
+      <tr><td>PM-09178</td><td>Tanya D.</td><td>19 Dec</td><td>1</td><td class=\"num\">₹2,10,000</td><td>Card</td><td><span class=\"chip\">Delivered</span></td><td>FedEx</td><td>⋯</td></tr>
+    </table>
+  </div>
+</div>
+
+<div class=\"page\">
+  <div class=\"page-bar\"><div class=\"dots\"><i></i><i></i><i></i></div><div class=\"title\">48 · Returns & Refunds Mgmt</div><div class=\"url\">/admin/returns</div></div>
+  <div class=\"page-body\">
+    <div class=\"grid g-2\">
+      <div class=\"panel\"><h4>Return Requests</h4>
+        <table class=\"wf\"><tr><th>RT-ID</th><th>Order</th><th>Reason</th><th>Status</th><th>Action</th></tr>
+          <tr><td>RT-4421</td><td>PM-08720</td><td>Size Mismatch</td><td><span class=\"chip\">Approved</span></td><td>⋯</td></tr>
+          <tr><td>RT-4318</td><td>PM-08501</td><td>Damaged</td><td><span class=\"chip gold\">Review</span></td><td>⋯</td></tr>
+          <tr><td>RT-4220</td><td>PM-08402</td><td>Wrong item</td><td><span class=\"chip pink\">Rejected</span></td><td>⋯</td></tr>
+        </table>
+      </div>
+      <div class=\"panel\"><h4>Refunds</h4>
+        <table class=\"wf\"><tr><th>Refund ID</th><th>Amount</th><th>Mode</th><th>Status</th></tr>
+          <tr><td>RF-2201</td><td>₹1,95,000</td><td>Razorpay</td><td><span class=\"chip gold\">Processed</span></td></tr>
+          <tr><td>RF-2202</td><td>₹1,80,000</td><td>Razorpay</td><td><span class=\"chip\">Pending</span></td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class=\"page\">
+  <div class=\"page-bar\"><div class=\"dots\"><i></i><i></i><i></i></div><div class=\"title\">49 · Shipping & Courier Mgmt</div><div class=\"url\">/admin/shipping</div></div>
+  <div class=\"page-body\">
+    <div class=\"grid g-2\">
+      <div class=\"panel\"><h4>Shipping Zones</h4>
+        <table class=\"wf\"><tr><th>Zone</th><th>Regions</th><th>Rate</th><th>ETA</th></tr>
+          <tr><td>Z1 · Metros</td><td>Delhi, Mumbai…</td><td>Free</td><td>3d</td></tr>
+          <tr><td>Z2 · Tier-2</td><td>Pune, Jaipur…</td><td>Free</td><td>4d</td></tr>
+          <tr><td>Z3 · Rural</td><td>—</td><td>₹500</td><td>6d</td></tr>
+          <tr><td>Z4 · Intl</td><td>Global</td><td>₹4,500</td><td>10d</td></tr>
+        </table>
+      </div>
+      <div class=\"panel\"><h4>Couriers</h4>
+        <table class=\"wf\"><tr><th>Partner</th><th>Coverage</th><th>API</th><th>Status</th></tr>
+          <tr><td>BlueDart</td><td>Domestic</td><td>Connected</td><td><span class=\"chip gold\">Live</span></td></tr>
+          <tr><td>DTDC</td><td>Domestic</td><td>Connected</td><td><span class=\"chip gold\">Live</span></td></tr>
+          <tr><td>FedEx</td><td>International</td><td>Connected</td><td><span class=\"chip gold\">Live</span></td></tr>
+          <tr><td>Delhivery</td><td>Domestic</td><td>—</td><td><span class=\"chip\">Inactive</span></td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class=\"page\">
+  <div class=\"page-bar\"><div class=\"dots\"><i></i><i></i><i></i></div><div class=\"title\">50 · Payments & Razorpay</div><div class=\"url\">/admin/payments</div></div>
+  <div class=\"page-body\">
+    <div class=\"grid g-4\" style=\"margin-bottom:12px\">
+      <div class=\"kpi\"><div class=\"l\">Captured (MTD)</div><div class=\"v\">₹84.2L</div></div>
+      <div class=\"kpi\"><div class=\"l\">Refunded</div><div class=\"v\">₹3.8L</div></div>
+      <div class=\"kpi\"><div class=\"l\">Failed</div><div class=\"v\">2.1%</div></div>
+      <div class=\"kpi\"><div class=\"l\">Settlement</div><div class=\"v\">T+2</div></div>
+    </div>
+    <div class=\"panel\"><h4>Razorpay Transactions</h4>
+      <table class=\"wf\">
+        <tr><th>Txn ID</th><th>Order</th><th>Method</th><th>Amount</th><th>Status</th><th>Date</th></tr>
+        <tr><td>rzp_t_98123</td><td>PM-09182</td><td>UPI</td><td class=\"num\">₹6,20,750</td><td><span class=\"chip gold\">Captured</span></td><td>22 Dec</td></tr>
+        <tr><td>rzp_t_98122</td><td>PM-09181</td><td>Card</td><td class=\"num\">₹2,45,000</td><td><span class=\"chip\">Pending</span></td><td>22 Dec</td></tr>
+        <tr><td>rzp_t_98121</td><td>PM-09180</td><td>NB</td><td class=\"num\">₹1,80,000</td><td><span class=\"chip gold\">Captured</span></td><td>21 Dec</td></tr>
+        <tr><td>rzp_t_98109</td><td>PM-08720</td><td>UPI</td><td class=\"num\">₹1,95,000</td><td><span class=\"chip pink\">Refunded</span></td><td>18 Dec</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- MARKETING -->
+<div class=\"page\">
+  <div class=\"page-bar\"><div class=\"dots\"><i></i><i></i><i></i></div><div class=\"title\">51 · Coupon & Offer Management</div><div class=\"url\">/admin/marketing</div></div>
+  <div class=\"page-body\">
+    <div class=\"grid g-2\">
+      <div class=\"panel\"><h4>Coupons <small>+ New</small></h4>
+        <table class=\"wf\"><tr><th>Code</th><th>Type</th><th>Value</th><th>Used</th><th>Expiry</th></tr>
+          <tr><td>FESTIVE26</td><td>%</td><td>10%</td><td>120/500</td><td>31 Jan</td></tr>
+          <tr><td>BRIDAL15</td><td>%</td><td>15%</td><td>42/100</td><td>28 Feb</td></tr>
+          <tr><td>WELCOME10</td><td>flat</td><td>₹1,000</td><td>820/∞</td><td>—</td></tr>
+        </table>
+      </div>
+      <div class=\"panel\"><h4>Offers · Scheduled</h4>
+        <table class=\"wf\"><tr><th>Offer</th><th>Start</th><th>End</th><th>Status</th></tr>
+          <tr><td>Diwali Edit BOGO</td><td>20 Oct</td><td>05 Nov</td><td><span class=\"chip\">Ended</span></td></tr>
+          <tr><td>Wedding Saga</td><td>10 Jan</td><td>28 Feb</td><td><span class=\"chip gold\">Scheduled</span></td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class=\"page\">
+  <div class=\"page-bar\"><div class=\"dots\"><i></i><i></i><i></i></div><div class=\"title\">52 · Banner & Homepage CMS</div><div class=\"url\">/admin/cms</div></div>
+  <div class=\"page-body\">
+    <div class=\"grid g-2\">
+      <div class=\"panel\"><h4>Hero Banners</h4>
+        <div class=\"grid g-2\"><div class=\"ph pink\" style=\"height:100px\">HERO 1</div><div class=\"ph gold\" style=\"height:100px\">HERO 2</div><div class=\"ph\" style=\"height:100px\">HERO 3</div><div class=\"ph soft\" style=\"height:100px\">+ Add</div></div>
+      </div>
+      <div class=\"panel\"><h4>Homepage Sections</h4>
+        <table class=\"wf\">
+          <tr><th>Order</th><th>Section</th><th>Status</th></tr>
+          <tr><td>1</td><td>Hero Carousel</td><td><span class=\"chip gold\">Live</span></td></tr>
+          <tr><td>2</td><td>Categories Strip</td><td><span class=\"chip gold\">Live</span></td></tr>
+          <tr><td>3</td><td>Best Sellers</td><td><span class=\"chip gold\">Live</span></td></tr>
+          <tr><td>4</td><td>Editorial Banners</td><td><span class=\"chip gold\">Live</span></td></tr>
+          <tr><td>5</td><td>Story Strip</td><td><span class=\"chip\">Hidden</span></td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class=\"page\">
+  <div class=\"page-bar\"><div class=\"dots\"><i></i><i></i><i></i></div><div class=\"title\">53 · Blog Management & Review Moderation</div><div class=\"url\">/admin/content</div></div>
+  <div class=\"page-body\">
+    <div class=\"grid g-2\">
+      <div class=\"panel\"><h4>Blog Posts <small>+ New</small></h4>
+        <table class=\"wf\"><tr><th>Title</th><th>Author</th><th>Status</th><th>Views</th></tr>
+          <tr><td>Inside the Patan Atelier</td><td>Editorial</td><td><span class=\"chip gold\">Published</span></td><td>12,420</td></tr>
+          <tr><td>Anatomy of Double-Ikat</td><td>Editorial</td><td><span class=\"chip gold\">Published</span></td><td>8,820</td></tr>
+          <tr><td>Caring for a Patola</td><td>Editorial</td><td><span class=\"chip\">Draft</span></td><td>—</td></tr>
+        </table>
+      </div>
+      <div class=\"panel\"><h4>Review Moderation</h4>
+        <table class=\"wf\"><tr><th>Customer</th><th>Product</th><th>Rating</th><th>Status</th></tr>
+          <tr><td>Aanya M.</td><td>Rajwadi Patola</td><td>★ 5</td><td><span class=\"chip\">Pending</span></td></tr>
+          <tr><td>Riya P.</td><td>Padma Weave</td><td>★ 4</td><td><span class=\"chip gold\">Approved</span></td></tr>
+          <tr><td>Anon</td><td>Surya Brocade</td><td>★ 1</td><td><span class=\"chip pink\">Flagged</span></td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class=\"page\">
+  <div class=\"page-bar\"><div class=\"dots\"><i></i><i></i><i></i></div><div class=\"title\">54 · Support · Enquiries · Newsletter · Emails</div><div class=\"url\">/admin/support</div></div>
+  <div class=\"page-body\">
+    <div class=\"grid g-2\">
+      <div class=\"panel\"><h4>Customer Support</h4>
+        <table class=\"wf\"><tr><th>Ticket</th><th>Customer</th><th>Subject</th><th>Status</th></tr>
+          <tr><td>#9821</td><td>Aanya M.</td><td>Delivery delay</td><td><span class=\"chip gold\">Open</span></td></tr>
+          <tr><td>#9820</td><td>Riya P.</td><td>Size query</td><td><span class=\"chip\">Resolved</span></td></tr>
+          <tr><td>#9819</td><td>Meera J.</td><td>Return request</td><td><span class=\"chip\">In progress</span></td></tr>
+        </table>
+      </div>
+      <div class=\"panel\"><h4>Contact Enquiries</h4>
+        <table class=\"wf\"><tr><th>From</th><th>Subject</th><th>Received</th></tr>
+          <tr><td>aanya@x.com</td><td>Custom commission</td><td>2h ago</td></tr>
+          <tr><td>buyer@x.com</td><td>Wholesale</td><td>5h ago</td></tr>
+          <tr><td>press@vogue.in</td><td>Editorial feature</td><td>1d ago</td></tr>
+        </table>
+      </div>
+      <div class=\"panel\"><h4>Newsletter <small>12,420 subs</small></h4>
+        <div class=\"ph soft\" style=\"height:80px;margin-bottom:8px\">SUBSCRIBER CHART</div>
+        <span class=\"btn solid\">Compose Campaign</span>
+      </div>
+      <div class=\"panel\"><h4>Email Templates</h4>
+        <table class=\"wf\"><tr><th>Template</th><th>Trigger</th></tr>
+          <tr><td>Order Confirmation</td><td>order.created</td></tr>
+          <tr><td>Shipping Update</td><td>order.shipped</td></tr>
+          <tr><td>Return Approved</td><td>return.approved</td></tr>
+          <tr><td>Abandoned Cart</td><td>cart.idle.24h</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class=\"page\">
+  <div class=\"page-bar\"><div class=\"dots\"><i></i><i></i><i></i></div><div class=\"title\">55 · Notification Center</div><div class=\"url\">/admin/notifications</div></div>
+  <div class=\"page-body\">
+    <div class=\"grid g-3\">
+      <div class=\"panel\"><h4>System</h4><span style=\"font-size:11px;color:var(--muted)\">Backup completed · 2h ago</span><hr class=\"dash\"/><span style=\"font-size:11px;color:var(--muted)\">SSL renewed · 1d ago</span></div>
+      <div class=\"panel\"><h4>Orders</h4><span style=\"font-size:11px;color:var(--muted)\">22 new orders today</span><hr class=\"dash\"/><span style=\"font-size:11px;color:var(--muted)\">3 returns initiated</span></div>
+      <div class=\"panel\"><h4>Marketing</h4><span style=\"font-size:11px;color:var(--muted)\">Festive campaign live</span><hr class=\"dash\"/><span style=\"font-size:11px;color:var(--muted)\">Newsletter sent · 12.4k</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- REPORTS -->
+<div class=\"page\">
+  <div class=\"page-bar\"><div class=\"dots\"><i></i><i></i><i></i></div><div class=\"title\">56 · Reports · Sales / Revenue / Product / Customer</div><div class=\"url\">/admin/reports</div></div>
+  <div class=\"page-body\">
+    <div style=\"display:flex;gap:8px;margin-bottom:10px\"><span class=\"chip gold\">Sales</span><span class=\"chip\">Revenue</span><span class=\"chip\">Products</span><span class=\"chip\">Customers</span></div>
+    <div class=\"grid g-4\" style=\"margin-bottom:12px\">
+      <div class=\"kpi\"><div class=\"l\">Sales (MTD)</div><div class=\"v\">₹84.2L</div><div class=\"d\">↑ 18%</div></div>
+      <div class=\"kpi\"><div class=\"l\">Revenue YTD</div><div class=\"v\">₹9.8Cr</div><div class=\"d\">↑ 32%</div></div>
+      <div class=\"kpi\"><div class=\"l\">Avg Margin</div><div class=\"v\">42%</div><div class=\"d\">↑ 1.2%</div></div>
+      <div class=\"kpi\"><div class=\"l\">Repeat Rate</div><div class=\"v\">38%</div><div class=\"d\">↑ 4%</div></div>
+    </div>
+    <div class=\"grid g-2\">
+      <div class=\"panel\"><h4>Revenue · 12 mo</h4>
+        <div class=\"chart-line\"><svg viewBox=\"0 0 600 160\" preserveAspectRatio=\"none\"><polyline fill=\"none\" stroke=\"#6B4A2B\" stroke-width=\"2\" points=\"0,140 50,120 100,130 150,110 200,90 250,100 300,75 350,80 400,60 450,55 500,45 550,30 600,20\"/></svg></div>
+      </div>
+      <div class=\"panel\"><h4>Top Products</h4><div class=\"chart-bar\"><div style=\"height:90%\"></div><div style=\"height:80%\"></div><div style=\"height:65%\"></div><div style=\"height:55%\"></div><div style=\"height:48%\"></div><div style=\"height:40%\"></div></div></div>
+      <div class=\"panel\"><h4>Customer Cohorts</h4>
+        <table class=\"wf\"><tr><th>Cohort</th><th>Customers</th><th>Repeat</th><th>LTV</th></tr><tr><td>Q1 2025</td><td>820</td><td>42%</td><td>₹3.8L</td></tr><tr><td>Q2 2025</td><td>1,120</td><td>38%</td><td>₹4.1L</td></tr><tr><td>Q3 2025</td><td>1,460</td><td>36%</td><td>₹4.4L</td></tr><tr><td>Q4 2025</td><td>2,120</td><td>34%</td><td>₹4.7L</td></tr></table>
+      </div>
+      <div class=\"panel\"><h4>Geography</h4><div class=\"ph soft\" style=\"height:160px\">INDIA HEATMAP</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- SETTINGS -->
+<div class=\"page\">
+  <div class=\"page-bar\"><div class=\"dots\"><i></i><i></i><i></i></div><div class=\"title\">57 · SEO · Social · General Settings</div><div class=\"url\">/admin/settings</div></div>
+  <div class=\"page-body\">
+    <div class=\"grid g-3\">
+      <div class=\"panel\"><h4>SEO</h4>
+        <div class=\"label\">Meta Title</div><div class=\"field\">Patola Maison · Luxury Sarees</div>
+        <div class=\"label\" style=\"margin-top:8px\">Meta Description</div><div class=\"field\" style=\"height:60px\"></div>
+        <div class=\"label\" style=\"margin-top:8px\">Sitemap</div><div class=\"field\">/sitemap.xml</div>
+      </div>
+      <div class=\"panel\"><h4>Social Media</h4>
+        <div class=\"label\">Instagram</div><div class=\"field\">@patolamaison</div>
+        <div class=\"label\" style=\"margin-top:8px\">Pinterest</div><div class=\"field\">@patolamaison</div>
+        <div class=\"label\" style=\"margin-top:8px\">YouTube</div><div class=\"field\">/patolamaison</div>
+      </div>
+      <div class=\"panel\"><h4>General</h4>
+        <div class=\"label\">Currency</div><div class=\"field\">INR ₹</div>
+        <div class=\"label\" style=\"margin-top:8px\">Time Zone</div><div class=\"field\">Asia/Kolkata</div>
+        <div class=\"label\" style=\"margin-top:8px\">GST</div><div class=\"field\">5%</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class=\"page\">
+  <div class=\"page-bar\"><div class=\"dots\"><i></i><i></i><i></i></div><div class=\"title\">58 · Backup · Security · Audit Logs</div><div class=\"url\">/admin/system</div></div>
+  <div class=\"page-body\">
+    <div class=\"grid g-3\">
+      <div class=\"panel\"><h4>Backups</h4>
+        <table class=\"wf\"><tr><th>Date</th><th>Size</th><th>Status</th></tr><tr><td>26 Dec 02:00</td><td>4.2 GB</td><td><span class=\"chip gold\">OK</span></td></tr><tr><td>25 Dec 02:00</td><td>4.1 GB</td><td><span class=\"chip gold\">OK</span></td></tr></table>
+        <span class=\"btn solid\" style=\"margin-top:10px\">Backup Now</span>
+      </div>
+      <div class=\"panel\"><h4>Security</h4>
+        <table class=\"wf\"><tr><td>2FA</td><td>Enabled</td></tr><tr><td>IP Whitelist</td><td>3 IPs</td></tr><tr><td>SSL</td><td>Valid · 2027</td></tr><tr><td>Login Attempts</td><td>0 failed</td></tr></table>
+      </div>
+      <div class=\"panel\"><h4>Audit Logs</h4>
+        <table class=\"wf\"><tr><th>User</th><th>Action</th><th>Time</th></tr><tr><td>Arjun</td><td>Updated price PM-RJ-091</td><td>11:42</td></tr><tr><td>Devika</td><td>Published \"Festive MMXXVI\"</td><td>10:18</td></tr><tr><td>Karan</td><td>Refund issued RF-2201</td><td>09:55</td></tr></table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ EXTRAS ============ -->
+<a id=\"extras\"></a>
+<div class=\"section-head\"><div class=\"l\"><span>Section Six</span><h2>Responsive · States · Utility</h2></div><div class=\"r\">Edge & System Pages</div></div>
+
+<div class=\"page\">
+  <div class=\"page-bar\"><div class=\"dots\"><i></i><i></i><i></i></div><div class=\"title\">59 · Mobile · Tablet Layouts</div><div class=\"url\">responsive</div></div>
+  <div class=\"page-body\">
+    <div style=\"display:flex;gap:30px;justify-content:center;flex-wrap:wrap;padding:20px\">
+      <div class=\"device phone\">
+        <div class=\"topstrip\">FREE SHIPPING ₹15K+</div>
+        <div style=\"padding:10px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)\"><div>☰</div><div style=\"font-family:'Cormorant Garamond',serif\">PATOLA</div><div>🛍</div></div>
+        <div class=\"ph pink\" style=\"height:200px;margin:10px\">HERO</div>
+        <div style=\"display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 10px\">
+          <div class=\"ph\" style=\"height:120px\">P1</div><div class=\"ph\" style=\"height:120px\">P2</div>
+          <div class=\"ph\" style=\"height:120px\">P3</div><div class=\"ph\" style=\"height:120px\">P4</div>
+        </div>
+        <div style=\"padding:10px\"><div class=\"btn solid\" style=\"width:100%;text-align:center\">Shop Now</div></div>
+        <div style=\"position:relative;height:50px;border-top:1px solid var(--line);display:flex;justify-content:space-around;align-items:center;font-size:10px;color:var(--muted)\"><span>Home</span><span>Shop</span><span>Wishlist</span><span>Account</span></div>
+      </div>
+      <div class=\"device tab\">
+        <div class=\"topstrip\">FREE SHIPPING ₹15K+</div>
+        <div class=\"navbar\" style=\"border:none\"><div class=\"logo\">PATOLA</div><div class=\"menu\"><span>Shop</span><span>Collections</span><span>Lookbook</span></div><div class=\"icons\"><div class=\"ico\">Q</div><div class=\"ico\">🛍</div></div></div>
+        <div class=\"ph pink\" style=\"height:240px;margin:10px\">HERO</div>
+        <div style=\"display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:0 10px\">
+          <div class=\"ph\" style=\"height:160px\">P1</div><div class=\"ph\" style=\"height:160px\">P2</div><div class=\"ph\" style=\"height:160px\">P3</div>
+          <div class=\"ph\" style=\"height:160px\">P4</div><div class=\"ph\" style=\"height:160px\">P5</div><div class=\"ph\" style=\"height:160px\">P6</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class=\"page\">
+  <div class=\"page-bar\"><div class=\"dots\"><i></i><i></i><i></i></div><div class=\"title\">60 · States · Loading / Empty / Error / Maintenance</div><div class=\"url\">/states</div></div>
+  <div class=\"page-body\">
+    <div class=\"grid g-3\">
+      <div class=\"panel\" style=\"text-align:center;padding:30px\">
+        <div class=\"ph\" style=\"width:60px;height:60px;border-radius:50%;margin:0 auto\">●</div>
+        <h4 style=\"margin-top:10px\">Loading</h4>
+        <p style=\"font-size:11px;color:var(--muted)\">Curating the atelier…</p>
+      </div>
+      <div class=\"panel\" style=\"text-align:center;padding:30px\">
+        <div class=\"ph soft\" style=\"width:120px;height:120px;margin:0 auto\">EMPTY ART</div>
+        <h4 style=\"margin-top:10px\">Wishlist Empty</h4>
+        <p style=\"font-size:11px;color:var(--muted)\">Begin curating your heirlooms.</p>
+        <span class=\"btn solid\" style=\"margin-top:8px\">Explore Shop</span>
+      </div>
+      <div class=\"panel\" style=\"text-align:center;padding:30px\">
+        <div class=\"ph soft\" style=\"width:120px;height:120px;margin:0 auto\">EMPTY ART</div>
+        <h4 style=\"margin-top:10px\">No Products Found</h4>
+        <p style=\"font-size:11px;color:var(--muted)\">Try adjusting your filters.</p>
+        <span class=\"btn\">Clear Filters</span>
+      </div>
+      <div class=\"panel\" style=\"text-align:center;padding:30px\">
+        <h4 style=\"font-family:'Cormorant Garamond',serif;font-size:60px\">404</h4>
+        <p style=\"font-size:11px;color:var(--muted)\">This thread leads nowhere.</p>
+        <span class=\"btn solid\" style=\"margin-top:8px\">Back to Home</span>
+      </div>
+      <div class=\"panel\" style=\"text-align:center;padding:30px\">
+        <h4 style=\"font-family:'Cormorant Garamond',serif;font-size:60px\">500</h4>
+        <p style=\"font-size:11px;color:var(--muted)\">The loom is resting.</p>
+        <span class=\"btn\">Retry</span>
+      </div>
+      <div class=\"panel\" style=\"text-align:center;padding:30px\">
+        <div class=\"ph gold\" style=\"width:80px;height:80px;border-radius:50%;margin:0 auto\">⚙</div>
+        <h4 style=\"margin-top:10px\">Maintenance</h4>
+        <p style=\"font-size:11px;color:var(--muted)\">Restoring our atelier briefly.</p>
+      </div>
+      <div class=\"panel\" style=\"text-align:center;padding:30px\">
+        <div class=\"ph pink\" style=\"width:80px;height:80px;border-radius:50%;margin:0 auto\">⏳</div>
+        <h4 style=\"margin-top:10px\">Coming Soon</h4>
+        <p style=\"font-size:11px;color:var(--muted)\">Spring MMXXVII launching soon.</p>
+        <div style=\"display:flex;gap:6px;margin-top:8px\"><div class=\"field\" style=\"flex:1\">Email</div><div class=\"btn solid\">Notify Me</div></div>
+      </div>
+      <div class=\"panel\" style=\"text-align:center;padding:30px\">
+        <div class=\"ph soft\" style=\"width:120px;height:120px;margin:0 auto\">SEARCH</div>
+        <h4 style=\"margin-top:10px\">Search Results</h4>
+        <p style=\"font-size:11px;color:var(--muted)\">12 results for \"bridal\"</p>
+        <div style=\"display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px\"><div class=\"ph\" style=\"height:60px\">R1</div><div class=\"ph\" style=\"height:60px\">R2</div></div>
+      </div>
+      <div class=\"panel\" style=\"text-align:center;padding:30px\">
+        <div class=\"ph gold\" style=\"width:80px;height:80px;border-radius:50%;margin:0 auto\">♥</div>
+        <h4 style=\"margin-top:10px\">Thank You</h4>
+        <p style=\"font-size:11px;color:var(--muted)\">Your enquiry has been received.</p>
+        <span class=\"btn\">Return Home</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ TECH ============ -->
+<a id=\"tech\"></a>
+<div class=\"section-head\"><div class=\"l\"><span>Section Seven</span><h2>Technology Stack</h2></div><div class=\"r\">Implementation</div></div>
+
+<div class=\"page\">
+  <div class=\"page-bar\"><div class=\"dots\"><i></i><i></i><i></i></div><div class=\"title\">61 · Technical Information</div><div class=\"url\">stack</div></div>
+  <div class=\"page-body\" style=\"text-align:center;padding:40px\">
+    <h2 style=\"font-size:32px\">Built With</h2>
+    <div class=\"tech\" style=\"margin-top:24px\">
+      <span>Django</span><span>MySQL</span><span>Razorpay</span><span>Bootstrap</span><span>HTML</span><span>CSS</span><span>JavaScript</span>
+    </div>
+  </div>
+</div>
+
+<div class=\"page\">
+  <div class=\"page-bar\"><div class=\"dots\"><i></i><i></i><i></i></div><div class=\"title\">62 · Sign-Off</div><div class=\"url\">approval</div></div>
+  <div class=\"page-body\" style=\"padding:50px;text-align:center;background:linear-gradient(180deg,var(--cream) 0%,var(--pink) 100%)\">
+    <div class=\"label\">Blueprint Approval</div>
+    <h2 style=\"font-size:42px;margin-top:10px\">A Heritage, Drafted in Lines</h2>
+    <p style=\"color:var(--muted);max-width:540px;margin:14px auto\">Upon your sign-off, the studio will commence development across the storefront, customer portal and administrative control panel.</p>
+    <div style=\"display:flex;gap:14px;justify-content:center;margin-top:24px\"><span class=\"btn solid\">Approve Blueprint</span><span class=\"btn\">Request Revisions</span></div>
+    <div class=\"grid g-3\" style=\"max-width:780px;margin:40px auto 0\">
+      <div class=\"panel\" style=\"text-align:left\"><div class=\"label\">Client</div><div style=\"font-family:'Cormorant Garamond',serif;font-size:18px;color:var(--brown)\">Patola Maison Pvt. Ltd.</div><hr class=\"dash\"/><div style=\"height:40px;border-bottom:1px dashed var(--line)\"></div><div class=\"label\" style=\"margin-top:6px\">Signature</div></div>
+      <div class=\"panel\" style=\"text-align:left\"><div class=\"label\">Studio</div><div style=\"font-family:'Cormorant Garamond',serif;font-size:18px;color:var(--brown)\">Studio Atelier</div><hr class=\"dash\"/><div style=\"height:40px;border-bottom:1px dashed var(--line)\"></div><div class=\"label\" style=\"margin-top:6px\">Signature</div></div>
+      <div class=\"panel\" style=\"text-align:left\"><div class=\"label\">Date</div><div style=\"font-family:'Cormorant Garamond',serif;font-size:18px;color:var(--brown)\">December 2025</div><hr class=\"dash\"/><div style=\"height:40px;border-bottom:1px dashed var(--line)\"></div><div class=\"label\" style=\"margin-top:6px\">Witness</div></div>
+    </div>
+  </div>
+</div>
+
+<div class=\"legend\">© Patola Maison · Blueprint v1.0 · Prepared for Client Review · Studio Atelier · 2025</div>
+
+</div>
+
+</body>
+</html>
